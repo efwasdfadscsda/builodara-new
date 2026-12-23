@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buildora — Turnkey Websites and Telegram Bots for Your Business</title>
   <meta name="description" content="High-converting turnkey websites, AI-powered Telegram bots, and seamless integrations. Production-ready in 3-7 days.">
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="/i18n.js" defer></script>
-  
+
   <style>
     html {
       scroll-snap-type: y proximity;
@@ -50,6 +50,83 @@
       color: #F3F4F6;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+    }
+    #top > section {
+      padding-block: clamp(2.75rem, 5vw, 4.5rem);
+    }
+    #top > section.hero-compact {
+      padding-block: clamp(4rem, 8vw, 6.5rem);
+    }
+    .catalog-category {
+      min-height: 220px;
+      transition: transform 300ms ease, border-color 220ms ease, background-color 220ms ease;
+      will-change: transform;
+    }
+    .hero-mascot {
+      position: relative;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .hero-mascot-link {
+      position: absolute;
+      top: 0;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid rgba(103, 232, 249, 0.24);
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #a5f3fc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.12);
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+    .hero-mascot-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(103, 232, 249, 0.6);
+    }
+    .hero-robot-art {
+      width: min(100%, 250px);
+      overflow: visible;
+      filter: drop-shadow(0 22px 40px rgba(6, 182, 212, 0.16));
+      animation: hero-robot-float 4.2s ease-in-out infinite;
+    }
+    .hero-robot-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hero-robot-blink 4.8s steps(1, end) infinite;
+    }
+    .hero-robot-arm {
+      transform-box: view-box;
+      transform-origin: 96px 176px;
+      animation: hero-robot-point 3.8s ease-in-out infinite;
+    }
+    .hero-robot-led {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hero-robot-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes hero-robot-float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+    @keyframes hero-robot-blink {
+      0%, 45%, 49%, 100% { transform: scaleY(1); }
+      47%, 48% { transform: scaleY(0.12); }
+    }
+    @keyframes hero-robot-point {
+      0%, 100% { transform: rotate(0); }
+      50% { transform: rotate(-3deg); }
+    }
+    @keyframes hero-robot-pulse {
+      0%, 100% { opacity: 0.75; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
     }
     body::after {
       position: fixed;
@@ -187,6 +264,15 @@
       #top.edge-bounce-bottom {
         animation: none;
       }
+      .hero-robot-art,
+      .hero-robot-eye,
+      .hero-robot-arm,
+      .hero-robot-led {
+        animation: none;
+      }
+      .hero-mascot-link {
+        transition: none;
+      }
     }
     .glow-cyan {
       box-shadow: 0 0 35px -8px rgba(6, 182, 212, 0.35);
@@ -220,7 +306,7 @@
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
         <a href="#services-all" class="hover:text-cyan-400 transition-colors" data-i18n="nav.services">All Services</a>
-        <a href="#bots" class="hover:text-cyan-400 transition-colors" data-i18n="nav.bots">Telegram Bots</a>
+        <a href="/catalog-bots" class="hover:text-cyan-400 transition-colors" data-i18n="nav.bots">Telegram Bots</a>
         <a href="#calculator" class="hover:text-cyan-400 transition-colors" data-i18n="nav.calculator">Calculator</a>
         <a href="#cases" class="hover:text-cyan-400 transition-colors" data-i18n="nav.cases">Case Studies</a>
         <a href="#reviews" class="hover:text-cyan-400 transition-colors" data-i18n="nav.reviews">Reviews</a>
@@ -257,7 +343,7 @@
         </div>
       </div>
       <a href="#services-all" data-i18n="nav.mobile.services" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">All Services</a>
-      <a href="#bots" data-i18n="nav.mobile.bots" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Telegram Bots</a>
+      <a href="/catalog-bots" data-i18n="nav.mobile.bots" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Telegram Bots</a>
       <a href="#calculator" data-i18n="nav.mobile.calculator" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Price Calculator</a>
       <a href="#cases" data-i18n="nav.mobile.cases" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Case Studies</a>
       <a href="#reviews" data-i18n="nav.mobile.reviews" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Reviews</a>
@@ -272,513 +358,122 @@
 
   <main id="top" class="flex-grow">
 
-    <!-- 1. HERO SECTION -->
-    <section class="relative pt-12 pb-24 md:pt-24 md:pb-32 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          <!-- Hero Content Left -->
-          <div data-parallax-speed="0.06" class="lg:col-span-7 space-y-6 text-center lg:text-left">
+    <!-- Compact hero -->
+    <section class="hero-compact relative overflow-hidden">
+      <div aria-hidden="true" data-parallax-speed="0.22" class="pointer-events-none absolute -top-20 -right-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+      <div aria-hidden="true" data-parallax-speed="-0.18" class="pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-8 items-center">
+          <div class="max-w-4xl space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
               <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-              <span data-i18n="hero.kicker">Full Turnkey Production • 3–7 Days Delivery</span>
+              <span>Websites and automation for business</span>
             </div>
-
-            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.12]">
-              <span data-i18n="hero.titleLead">Turnkey Websites and</span> <br class="hidden sm:inline" />
-              <span class="bg-gradient-to-r from-violet-400 via-cyan-400 to-cyan-300 bg-clip-text text-transparent">
-                <span data-i18n="hero.titleAccent">Telegram Bots</span>
-              </span> <span data-i18n="hero.titleTail">for Your Business</span>
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.08]">
+              Websites &amp; Telegram bots <span class="bg-gradient-to-r from-violet-400 via-cyan-400 to-cyan-300 bg-clip-text text-transparent">that move business forward</span>
             </h1>
-
-            <p class="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              <span data-i18n="hero.description">We design, build, and launch web platforms and chatbots that capture leads, process payments, and sync with your CRM 24/7.</span>
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
-              <a href="#contact" data-i18n="nav.order" class="px-8 py-4 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold text-base shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 transform hover:-translate-y-0.5 text-center">
-                Order a Project &rarr;
-              </a>
-              <a href="#calculator" data-i18n="hero.estimate" class="px-8 py-4 rounded-xl border border-white/10 hover:border-cyan-500/50 bg-white/5 hover:bg-white/10 text-gray-200 font-semibold text-base transition-all duration-300 text-center">
-                View Pricing & Estimate
-              </a>
+            <p class="text-gray-400 text-lg max-w-2xl leading-relaxed">We build digital products that simplify sales and everyday operations.</p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <a href="#contact" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm text-center">Discuss a project →</a>
+              <a href="#services-all" class="px-7 py-3.5 rounded-xl border border-white/10 bg-white/5 text-gray-200 font-semibold text-sm text-center">Browse catalogs</a>
             </div>
-
-            <!-- Trust Stats -->
-            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
-              <div>
-                <div class="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight tabular-nums py-0.5 text-white">120+</div>
-                <div class="text-xs text-gray-400" data-i18n="hero.statLaunched">Bots & Sites Launched</div>
-              </div>
-              <div>
-                <div class="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight tabular-nums py-0.5 text-cyan-400">3–7</div>
-                <div class="text-xs text-gray-400" data-i18n="hero.statDelivery">days to launch</div>
-              </div>
-              <div>
-                <div class="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight tabular-nums py-0.5 text-violet-400">99.8%</div>
-                <div class="text-xs text-gray-400" data-i18n="hero.statUptime">Uptime & Reliability</div>
-              </div>
-            </div>
+            <ul class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 text-sm text-gray-300">
+              <li class="rounded-xl border border-white/10 bg-gray-900/50 px-4 py-3">Price agreed before work starts</li>
+              <li class="rounded-xl border border-white/10 bg-gray-900/50 px-4 py-3">Milestone-based payments</li>
+              <li class="rounded-xl border border-white/10 bg-gray-900/50 px-4 py-3">You receive the code and access</li>
+              <li class="rounded-xl border border-white/10 bg-gray-900/50 px-4 py-3">Post-launch support</li>
+            </ul>
           </div>
-
-          <!-- Hero Mockup Visual Right (Dashboard + Bot Chat Interface) -->
-          <div data-parallax-speed="-0.18" class="lg:col-span-5 relative">
-            <div aria-hidden="true" data-parallax-speed="0.3" class="pointer-events-none absolute -top-8 -right-8 h-32 w-32 rounded-full bg-cyan-400/20 blur-3xl"></div>
-            <div aria-hidden="true" data-parallax-speed="-0.25" class="pointer-events-none absolute -bottom-8 -left-8 h-36 w-36 rounded-full bg-violet-500/20 blur-3xl"></div>
-            <div data-parallax-speed="-0.16" class="relative mx-auto max-w-md lg:max-w-none">
-              <!-- Glow Ambient Behind Mockup -->
-              <div data-parallax-speed="0.32" class="absolute -inset-1.5 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-3xl blur-2xl opacity-25"></div>
-
-              <div class="relative bg-gray-900/90 border border-white/10 rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-xl">
-                <!-- Mockup Header -->
-                <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-                  <div class="flex items-center gap-2">
-                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
-                    <span class="ml-2 font-mono text-xs text-gray-400" data-i18n="hero.workspace">buildora.app/control-center</span>
-                  </div>
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-400 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800/60">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span> <span data-i18n="hero.live">Live</span>
-                  </span>
-                </div>
-
-                <!-- Split Preview: Bot Chat & Live Dashboard Metrics -->
-                <div class="space-y-4">
-                  <!-- Metrics Row -->
-                  <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-gray-800/50 border border-white/5 rounded-xl p-3">
-                      <div class="text-xs text-gray-400" data-i18n="hero.dailyConversions">Daily Bot Conversions</div>
-                      <div class="text-xl font-bold text-white mt-1">284 <span class="text-xs font-normal text-emerald-400">+34%</span></div>
-                      <div class="w-full bg-gray-700 h-1.5 rounded-full mt-2 overflow-hidden">
-                        <div class="bg-cyan-400 h-full rounded-full" style="width: 78%"></div>
-                      </div>
-                    </div>
-                    <div class="bg-gray-800/50 border border-white/5 rounded-xl p-3">
-                      <div class="text-xs text-gray-400" data-i18n="hero.revenue">Automated Revenue</div>
-                      <div class="text-xl font-bold text-white mt-1">$4,820 <span class="text-xs font-normal text-cyan-400" data-i18n="hero.today">Today</span></div>
-                      <div class="w-full bg-gray-700 h-1.5 rounded-full mt-2 overflow-hidden">
-                        <div class="bg-violet-500 h-full rounded-full" style="width: 91%"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Bot Chat Interface Simulator -->
-                  <div class="bg-[#0B0F19] border border-white/5 rounded-xl p-3.5 space-y-3 font-sans text-xs">
-                    <div class="flex items-center gap-2 pb-2 border-b border-white/5 text-gray-400">
-                      <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
-                      <span class="font-semibold text-gray-200">Telegram Bot: @BuildoraOrderBot</span>
-                    </div>
-
-                    <!-- Message 1 from user -->
-                    <div class="flex justify-end">
-                      <div class="bg-violet-600/30 border border-violet-500/40 text-violet-100 rounded-lg rounded-tr-none px-3 py-2 max-w-[80%]" data-i18n="hero.userMessage">
-                        Hello! I want to book an appointment and pay online.
-                      </div>
-                    </div>
-
-                    <!-- Message 2 from bot -->
-                    <div class="flex justify-start">
-                      <div class="bg-gray-800/80 border border-white/10 text-gray-200 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%] space-y-2">
-                        <p><span data-i18n="hero.botMessage">Welcome! Your slot is reserved for today at 16:30. Your secure payment link is ready:</span></p>
-                        <div class="flex items-center gap-2 bg-black/40 p-2 rounded border border-white/5">
-                          <span class="text-cyan-400">Apple Pay / Stripe</span>
-                          <span class="ml-auto font-mono text-emerald-400 font-bold">$75.00</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Bot Action Buttons -->
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                      <div class="bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-center py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer" data-i18n="hero.confirm">
-                        ✓ Confirm Booking
-                      </div>
-                      <div class="bg-white/5 border border-white/10 text-gray-300 text-center py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer">
-                        <span data-i18n="hero.sync">Sync with CRM</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
+          <div class="hero-mascot hidden sm:flex" data-parallax-speed="0.12">
+            <a class="hero-mascot-link" href="#services-all">View catalogs <span aria-hidden="true">↙</span></a>
+            <svg class="hero-robot-art" viewBox="0 0 280 300" role="img" aria-label="Buildora robot pointing toward the service catalog">
+              <defs>
+                <linearGradient id="robot-shell" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#334155"/>
+                  <stop offset="1" stop-color="#111827"/>
+                </linearGradient>
+                <linearGradient id="robot-screen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8b5cf6"/>
+                  <stop offset="1" stop-color="#06b6d4"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="145" cy="285" rx="74" ry="10" fill="#020617" opacity=".55"/>
+              <g class="hero-robot-arm">
+                <path d="M101 174 C80 171 66 155 48 143" fill="none" stroke="#64748b" stroke-width="23" stroke-linecap="round"/>
+                <path d="M51 148 C40 143 30 134 22 128 L8 122 C4 120 1 124 5 127 L20 137 C10 134 6 136 6 140 C6 143 13 145 22 149 L35 159 C43 164 51 164 59 160 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M10 123 L21 128" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <path d="M103 182 C72 178 65 193 68 220 L73 260" fill="none" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
+              <path d="M194 181 C222 179 231 196 225 220 L217 252" fill="none" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
+              <path d="M101 171 Q140 153 181 171 L198 255 Q142 274 86 255 Z" fill="url(#robot-shell)" stroke="#475569" stroke-width="4"/>
+              <rect x="114" y="188" width="57" height="38" rx="12" fill="#0b1220" stroke="#475569" stroke-width="3"/>
+              <path d="M125 209h8l6-10 7 16 6-9h7" fill="none" stroke="url(#robot-screen)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="hero-robot-led" cx="184" cy="198" r="4" fill="#67e8f9"/>
+              <circle cx="184" cy="214" r="4" fill="#a78bfa"/>
+              <path d="M103 255 L95 279 Q94 287 103 287 H130 Q137 287 137 280 L137 263" fill="#334155" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M151 263 L151 280 Q151 287 159 287 H185 Q194 287 191 278 L183 255" fill="#334155" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M143 55 V35" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+              <circle class="hero-robot-led" cx="143" cy="26" r="10" fill="#22d3ee" stroke="#a5f3fc" stroke-width="3"/>
+              <rect x="78" y="55" width="130" height="106" rx="34" fill="url(#robot-shell)" stroke="#64748b" stroke-width="4"/>
+              <rect x="91" y="72" width="104" height="67" rx="23" fill="#0b1220" stroke="#334155" stroke-width="3"/>
+              <path d="M67 93 Q54 92 56 108 Q58 122 73 125" fill="#334155" stroke="#64748b" stroke-width="4"/>
+              <path d="M219 93 Q232 92 230 108 Q228 122 213 125" fill="#334155" stroke="#64748b" stroke-width="4"/>
+              <g class="hero-robot-eye">
+                <ellipse cx="120" cy="104" rx="11" ry="13" fill="#67e8f9"/>
+                <circle cx="123" cy="104" r="4" fill="#f8fafc"/>
+              </g>
+              <g class="hero-robot-eye">
+                <ellipse cx="166" cy="104" rx="11" ry="13" fill="#67e8f9"/>
+                <circle cx="169" cy="104" r="4" fill="#f8fafc"/>
+              </g>
+              <path d="M126 124 Q143 135 160 124" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+              <path d="M112 149h62" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+            </svg>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- 2. CHATBOT SOLUTIONS GRID -->
-    
+
+
     <!-- ALL SERVICES CATALOG & INDIVIDUAL PAGES -->
-    <section id="services-all" class="relative isolate overflow-hidden py-20 border-t border-white/10 bg-[#0E1526]/40">
-      <div aria-hidden="true" data-parallax-speed="0.18" class="pointer-events-none absolute -top-24 -right-24 z-0 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
-      <div aria-hidden="true" data-parallax-speed="-0.14" class="pointer-events-none absolute bottom-12 -left-32 z-0 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl"></div>
+    <section id="services-all" class="relative isolate overflow-hidden border-t border-white/10 bg-[#0E1526]/40">
+      <div aria-hidden="true" data-parallax-speed="0.2" class="pointer-events-none absolute -top-24 -right-24 z-0 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+      <div aria-hidden="true" data-parallax-speed="-0.16" class="pointer-events-none absolute bottom-0 -left-28 z-0 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest" data-i18n="directory.kicker">Complete Directory</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-            <span data-i18n="directory.title">All Turnkey Solutions & Services</span>
-          </h2>
-          <p class="text-gray-400 text-base">
-            <span data-i18n="directory.description">Explore our websites, Telegram bots, and cloud hosting. Select a service to see its scope and details.</span>
-          </p>
-          <p class="text-xs text-gray-500" data-i18n="common.currencyNote">All prices are listed in US dollars (USD).</p>
+        <div class="max-w-3xl mb-8 space-y-2">
+          <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest">Service catalogs</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">Find the right solution</h2>
+          <p class="text-gray-400">27 services, organized into three quick catalogs.</p>
         </div>
-
-        <!-- Service Categories Tabs / Grid -->
-        <div class="space-y-12">
-          
-          <!-- Web Solutions -->
-          <div>
-            <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
-
-              <h3 class="font-display font-bold text-xl text-white" data-i18n="directory.webCategory">Websites & E-Commerce</h3>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <a href="/service-0" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
-                <div class="flex justify-between items-start mb-2">
-                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="directory.businessCard">Business Card</h4>
-                  <span class="text-xs text-cyan-400 font-mono">$95</span>
-                </div>
-                <p class="text-xs text-gray-400 mb-3" data-i18n="directory.businessCardDescription">Up to 5 blocks, a contact form, and responsive design.</p>
-                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1" data-i18n="common.details">View details →</span>
-              </a>
-
-              <a href="/service-1" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
-                <div class="flex justify-between items-start mb-2">
-                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="directory.landing">High-Converting Landing Page</h4>
-                  <span class="text-xs text-cyan-400 font-mono">$195</span>
-                </div>
-                <p class="text-xs text-gray-400 mb-3" data-i18n="directory.landingDescription">Up to 10 blocks, analytics, tracking pixel, and conversion-focused structure.</p>
-                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1" data-i18n="common.details">View details →</span>
-              </a>
-
-              <a href="/service-2" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
-                <div class="flex justify-between items-start mb-2">
-                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="directory.corporate">Corporate Website</h4>
-                  <span class="text-xs text-cyan-400 font-mono">$365</span>
-                </div>
-                <p class="text-xs text-gray-400 mb-3" data-i18n="directory.corporateDescription">Up to 8 pages, a news or blog section, team directory, and basic SEO.</p>
-                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1" data-i18n="common.details">View details →</span>
-              </a>
-
-              <a href="/service-3" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
-                <div class="flex justify-between items-start mb-2">
-                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="directory.shop">Online Store</h4>
-                  <span class="text-xs text-cyan-400 font-mono">$490</span>
-                </div>
-                <p class="text-xs text-gray-400 mb-3" data-i18n="directory.shopDescription">Up to 100 products, shopping cart, online payments, and admin panel.</p>
-                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1" data-i18n="common.details">View details →</span>
-              </a>
-            </div>
-          </div>
-
-                    <!-- Telegram Bots Pricing Tiers -->
-          <div>
-            <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
-
-              <h3 class="font-display font-bold text-xl text-white" data-i18n="directory.botPackages">Telegram Bots: Packages & Custom Solutions</h3>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              
-              <!-- Tier 1: Basic -->
-              <div class="rounded-2xl bg-gray-900/80 border border-white/10 hover:border-cyan-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 group">
-                <div>
-                  <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
-                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
-                      <span data-i18n="pricing.startTier">Start / Quick Launch</span>
-                    </span>
-
-                  </div>
-                  <h4 class="font-display font-bold text-2xl text-white mb-1" data-i18n="pricing.tier1">Tier 1: Basic</h4>
-                  <div class="font-display font-bold text-3xl text-cyan-400 mb-3"> – </div>
-                  <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
-                    Covers essential customer communication and lead pre-qualification without backend overhead.
-                  </p>
-                  
-                  <div class="border-t border-white/10 pt-5 space-y-3 mb-8">
-                    <div class="text-xs font-semibold text-gray-300 uppercase tracking-wider">What is included:</div>
-                    <ul class="text-xs sm:text-sm text-gray-300 space-y-2.5">
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>24/7 Auto-Responder</strong> (FAQ, business hours, contacts)</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Lead Quiz & Survey</strong> for customer qualification</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Broadcast messaging</strong> to subscriber list</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Lead routing</strong> directly to manager Telegram chat</span></li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="pt-4 border-t border-white/10">
-                  <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
-                    Select Basic &rarr;
-                  </a>
-                </div>
-              </div>
-
-              <!-- Tier 2: Business -->
-              <div class="rounded-2xl bg-gray-900/90 border border-violet-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-2xl shadow-violet-500/10 group relative">
-                <div class="absolute -top-3 right-6 bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                  <span data-i18n="pricing.popular">Most Popular</span>
-                </div>
-                <div>
-                  <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
-                    <span class="text-xs font-bold uppercase tracking-wider text-violet-400 bg-violet-500/10 border border-violet-500/20 px-3 py-1 rounded-full">
-                      <span data-i18n="pricing.businessTier">Pro / Sales & CRM</span>
-                    </span>
-
-                  </div>
-                  <h4 class="font-display font-bold text-2xl text-white mb-1" data-i18n="pricing.tier2">Tier 2: Business</h4>
-                  <div class="font-display font-bold text-3xl text-violet-400 mb-3"> – </div>
-                  <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
-                    Full-scale lead acquisition, repetitive sales automation, and zero-error operational workflows.
-                  </p>
-                  
-                  <div class="border-t border-white/10 pt-5 space-y-3 mb-8">
-                    <div class="text-xs font-semibold text-gray-300 uppercase tracking-wider">What is included:</div>
-                    <ul class="text-xs sm:text-sm text-gray-300 space-y-2.5">
-                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Catalog / Menu showcase</strong> with interactive shopping cart</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Online Payments</strong> (Cards, Apple Pay, Stripe, recurring billing)</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Booking Calendar</strong> (automated slots, time reservations)</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>CRM 2-Way Sync</strong> (Google Sheets, Notion, HubSpot, KeyCRM)</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Audience Segmentation</strong> & automated sequence funnels</span></li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="pt-4 border-t border-white/10">
-                  <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold text-xs shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-1.5">
-                    Select Business &rarr;
-                  </a>
-                </div>
-              </div>
-
-              <!-- Tier 3: Enterprise -->
-              <div class="rounded-2xl bg-gray-900/80 border border-white/10 hover:border-cyan-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 group">
-                <div>
-                  <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
-                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
-                      <span data-i18n="pricing.enterpriseTier">Custom / Ecosystem</span>
-                    </span>
-
-                  </div>
-                  <h4 class="font-display font-bold text-2xl text-white mb-1" data-i18n="pricing.tier3">Tier 3: Enterprise</h4>
-                  <div class="font-display font-bold text-3xl text-cyan-400 mb-3 whitespace-nowrap">From $200+</div>
-                  <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
-                    Custom-engineered ecosystem replacing standalone mobile apps and web platforms.
-                  </p>
-                  
-                  <div class="border-t border-white/10 pt-5 space-y-3 mb-8">
-                    <div class="text-xs font-semibold text-gray-300 uppercase tracking-wider">What is included:</div>
-                    <ul class="text-xs sm:text-sm text-gray-300 space-y-2.5">
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Telegram Mini App (TMA)</strong> — native UI e-commerce store inside Telegram</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Proprietary AI Assistant</strong> trained on company docs via ChatGPT / Claude</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Crypto Invoicing</strong> and custom fintech payment gateways</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Multi-role user portals</strong>, courses, LMS systems, or helpdesk triage</span></li>
-                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Deep API sync</strong> with inventory ERP and internal company databases</span></li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="pt-4 border-t border-white/10">
-                  <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
-                    <span data-i18n="pricing.orderEnterprise">Order Enterprise →</span>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Managed Hosting & Servers -->
-          <div>
-            <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
-              <h3 class="font-display font-bold text-xl text-white" data-i18n="directory.hostingCategory">Cloud Hosting & Domain Infrastructure</h3>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <a href="/service-24" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
-                <div class="flex justify-between items-start mb-2">
-                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="hosting.start">Start Cloud</h4>
-                  <span class="text-xs text-cyan-400 font-mono">$4 / mo</span>
-                </div>
-                <p class="text-xs text-gray-400 mb-3">10 GB NVMe, 1 website, free SSL & automated backups.</p>
-                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1">View plan &rarr;</span>
-              </a>
-
-              <a href="/service-25" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
-                <div class="flex justify-between items-start mb-2">
-                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="hosting.business">Business Cloud</h4>
-                  <span class="text-xs text-cyan-400 font-mono">$8 / mo</span>
-                </div>
-                <p class="text-xs text-gray-400 mb-3">30 GB NVMe, 5 websites, priority support, DDoS protection.</p>
-                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1">View plan &rarr;</span>
-              </a>
-
-              <a href="/service-26" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
-                <div class="flex justify-between items-start mb-2">
-                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="hosting.dedicated">Maximum Dedicated Server</h4>
-                  <span class="text-xs text-cyan-400 font-mono">$18 / mo</span>
-                </div>
-                <p class="text-xs text-gray-400 mb-3">100 GB NVMe, unlimited websites, dedicated server resources.</p>
-                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1">View plan &rarr;</span>
-              </a>
-            </div>
-          </div>
-
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a data-parallax-speed="0.08" href="/catalog-web" class="catalog-category group rounded-2xl border border-white/10 bg-gray-900/70 p-6 hover:border-cyan-500/50 transition-colors">
+            <span class="text-xs font-mono text-cyan-400">04 SERVICES</span>
+            <h3 class="font-display text-xl font-bold text-white mt-3 group-hover:text-cyan-300">Websites &amp; online stores</h3>
+            <p class="text-sm text-gray-400 mt-2">Business sites, landing pages, company portals, and stores.</p>
+            <span class="inline-block text-sm text-cyan-300 mt-5">Browse catalog →</span>
+          </a>
+          <a data-parallax-speed="-0.07" href="/catalog-bots" class="catalog-category group rounded-2xl border border-white/10 bg-gray-900/70 p-6 hover:border-violet-500/50 transition-colors">
+            <span class="text-xs font-mono text-violet-400">20 SOLUTIONS</span>
+            <h3 class="font-display text-xl font-bold text-white mt-3 group-hover:text-violet-300">Telegram bots &amp; automation</h3>
+            <p class="text-sm text-gray-400 mt-2">Sales, booking, support, CRM, and AI assistants.</p>
+            <span class="inline-block text-sm text-violet-300 mt-5">Browse catalog →</span>
+          </a>
+          <a data-parallax-speed="0.06" href="/catalog-hosting" class="catalog-category group rounded-2xl border border-white/10 bg-gray-900/70 p-6 hover:border-cyan-500/50 transition-colors">
+            <span class="text-xs font-mono text-cyan-400">03 PLANS</span>
+            <h3 class="font-display text-xl font-bold text-white mt-3 group-hover:text-cyan-300">Hosting &amp; servers</h3>
+            <p class="text-sm text-gray-400 mt-2">Cloud plans and dedicated resources for your websites.</p>
+            <span class="inline-block text-sm text-cyan-300 mt-5">Browse catalog →</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="bots" class="relative isolate overflow-hidden py-20 border-t border-white/10">
-      <div aria-hidden="true" data-parallax-speed="-0.16" class="pointer-events-none absolute -top-24 -left-24 z-0 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
-      <div aria-hidden="true" data-parallax-speed="0.13" class="pointer-events-none absolute bottom-10 -right-32 z-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div class="text-xs font-bold text-violet-400 uppercase tracking-widest" data-i18n="bots.kicker">Autonomous Business Engines</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-            <span data-i18n="bots.title">Chatbot Solutions for Every Workflow</span>
-          </h2>
-          <p class="text-gray-400 text-base sm:text-lg">
-            <span data-i18n="bots.description">Automate repetitive work with Telegram and web bots that serve customers 24/7.</span>
-          </p>
-          <p class="text-xs text-gray-500" data-i18n="common.currencyNote">All prices are listed in US dollars (USD).</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-          <!-- Card 1: Order Processing -->
-          <div class="bg-gray-900/60 border border-white/10 hover:border-cyan-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 group">
-            <a href="/order-processing-bot" class="block flex-1">
-              <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
-                <div class="shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                </div>
-                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <span data-i18n="bots.ecommerce">E-Commerce</span>
-                </span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-cyan-400 transition-colors">Order Processing Bot</h3>
-              <p class="text-gray-400 text-sm mb-4 leading-relaxed">
-                Full-featured product catalog, interactive cart, checkout, instant card payments, and live courier notifications.
-              </p>
-              <ul class="text-xs text-gray-300 space-y-2 mb-6">
-                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Telegram Mini App catalog</li>
-                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Apple Pay, Google Pay, Stripe</li>
-                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Automated receipt generation</li>
-              </ul>
-            </a>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-              <div>
-                <span class="text-xs text-gray-400 block" data-i18n="common.startingFrom">Starting from</span>
-                <span class="font-display font-bold text-xl text-white">$180 <span class="text-xs font-normal text-gray-400">/ 5 days</span></span>
-              </div>
-              <a href="/order-processing-bot" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white text-xs font-bold transition-all flex items-center gap-1">
-                <span data-i18n="common.details">View details →</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 2: Support/FAQ -->
-          <div class="bg-gray-900/60 border border-white/10 hover:border-violet-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/10 group">
-            <a href="/support-faq-bot" class="block flex-1">
-              <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
-
-                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20">
-                  <span data-i18n="bots.aiSupport">AI Support</span>
-                </span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-violet-400 transition-colors">Support & FAQ Bot</h3>
-              <p class="text-gray-400 text-sm mb-4 leading-relaxed">
-                24/7 intelligent answers trained on your company knowledge base. Reduces support tickets by up to 75%.
-              </p>
-              <ul class="text-xs text-gray-300 space-y-2 mb-6">
-                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> ChatGPT/LLM knowledge base</li>
-                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Instant escalation to human agent</li>
-                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Multi-language instant translation</li>
-              </ul>
-            </a>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-              <div>
-                <span class="text-xs text-gray-400 block" data-i18n="common.startingFrom">Starting from</span>
-                <span class="font-display font-bold text-xl text-white">$140 <span class="text-xs font-normal text-gray-400">/ 3 days</span></span>
-              </div>
-              <a href="/support-faq-bot" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white text-xs font-bold transition-all flex items-center gap-1">
-                <span data-i18n="common.details">View details →</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 3: Appointment Booking -->
-          <div class="bg-gray-900/60 border border-cyan-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-cyan-500/5 group relative">
-            <div class="absolute -top-3 right-6 bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-              <span data-i18n="bots.popular">Popular</span>
-            </div>
-            <a href="/appointment-booking-bot" class="block flex-1">
-              <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
-
-                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <span data-i18n="bots.salons">Services & Salons</span>
-                </span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-cyan-400 transition-colors">Appointment Booking Bot</h3>
-              <p class="text-gray-400 text-sm mb-4 leading-relaxed">
-                Interactive schedule picker, calendar sync, automated reminders, and prepayment deposits for clinics, salons, and coaching.
-              </p>
-              <ul class="text-xs text-gray-300 space-y-2 mb-6">
-                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Google Calendar & iCal 2-way sync</li>
-                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> SMS / Telegram reminder ping</li>
-                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="bots.noShowProtection">Automatic deposit collection</span></li>
-              </ul>
-            </a>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-              <div>
-                <span class="text-xs text-gray-400 block" data-i18n="common.startingFrom">Starting from</span>
-                <span class="font-display font-bold text-xl text-white">$230 <span class="text-xs font-normal text-gray-400">/ 5 days</span></span>
-              </div>
-              <a href="/appointment-booking-bot" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white text-xs font-bold transition-all flex items-center gap-1">
-                <span data-i18n="common.details">View details →</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 4: CRM / Notifications -->
-          <div class="bg-gray-900/60 border border-white/10 hover:border-violet-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/10 group">
-            <a href="/crm-lead-notification-bot" class="block flex-1">
-              <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
-
-                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20">
-                  <span data-i18n="bots.enterprise">Enterprise</span>
-                </span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-violet-400 transition-colors">CRM & Lead Notification Bot</h3>
-              <p class="text-gray-400 text-sm mb-4 leading-relaxed">
-                Connects forms and ad channels directly with team Telegram groups, HubSpot, PipeDrive, or Notion with live status updates.
-              </p>
-              <ul class="text-xs text-gray-300 space-y-2 mb-6">
-                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Real-time instant lead alerts</li>
-                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Webhooks, Zapier, n8n, CRM sync</li>
-                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Role-based admin notifications</li>
-              </ul>
-            </a>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-              <div>
-                <span class="text-xs text-gray-400 block" data-i18n="common.startingFrom">Starting from</span>
-                <span class="font-display font-bold text-xl text-white">$310 <span class="text-xs font-normal text-gray-400">/ 7 days</span></span>
-              </div>
-              <a href="/crm-lead-notification-bot" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white text-xs font-bold transition-all flex items-center gap-1">
-                <span data-i18n="common.details">View details →</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. INTERACTIVE STEP-BY-STEP CALCULATOR -->
     <section id="calculator" class="relative isolate overflow-hidden py-20 border-t border-white/10 bg-[#0E1526]/50">
       <div aria-hidden="true" data-parallax-speed="0.16" class="pointer-events-none absolute -bottom-28 -right-24 z-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
       <div aria-hidden="true" data-parallax-speed="-0.12" class="pointer-events-none absolute -top-24 -left-32 z-0 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest" data-i18n="calculator.kicker">Transparent Pricing</div>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
@@ -792,7 +487,7 @@
 
         <!-- 4-Step Calculator Shell -->
         <div class="max-w-4xl mx-auto bg-gray-900/80 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
-          
+
           <!-- Stepper Headers -->
           <div class="grid grid-cols-4 gap-2 pb-8 border-b border-white/10 mb-8 text-center">
             <div id="stepTab1" class="border-b-2 border-cyan-400 pb-2 text-cyan-400 font-semibold text-xs sm:text-sm" aria-current="step">
@@ -841,7 +536,7 @@
               </label>
             </div>
             <p class="pt-3 text-sm text-gray-300"><span data-i18n="calculator.baseEstimate">Base estimate:</span> <strong id="calcBasePreview" class="text-cyan-400">from $200</strong></p>
-            
+
             <div class="flex justify-end pt-6">
               <button onclick="goToStep(2)" data-i18n="calculator.nextFeatures" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm hover:opacity-95">
                 Next: Select Features &rarr;
@@ -1019,7 +714,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
+
           <!-- Case 1 -->
           <a href="/case-0" class="block bg-gray-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group cursor-pointer">
             <div class="relative h-48 bg-gradient-to-tr from-cyan-900/40 to-slate-900 flex items-center justify-center p-6 border-b border-white/10 overflow-hidden">
@@ -1273,7 +968,7 @@
       <div aria-hidden="true" data-parallax-speed="0.14" class="pointer-events-none absolute bottom-8 -right-32 z-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           <div class="lg:col-span-6 space-y-6">
             <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest" data-i18n="contact.kicker">Get In Touch</div>
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
@@ -1483,64 +1178,7 @@
   </script>
 
 
-<!-- SERVICE DETAIL MODAL -->
-<div id="serviceDetailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-  <div class="bg-gray-900 border border-white/10 rounded-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto relative shadow-2xl space-y-6">
-    <div class="flex items-start justify-between border-b border-white/10 pb-4">
-      <div>
-        <span id="smTag" data-i18n="service.defaultCategory" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 uppercase tracking-wider">Service</span>
-        <h3 id="smTitle" data-i18n="service.defaultTitle" class="font-display font-bold text-2xl text-white mt-2">Service Title</h3>
-      </div>
-      <button onclick="closeServiceModal()" class="text-gray-400 hover:text-white text-2xl font-bold p-1">&times;</button>
-    </div>
 
-    <p id="smDesc" class="text-gray-300 text-sm leading-relaxed"></p>
-
-    <div class="bg-gray-800/60 border border-white/5 rounded-xl p-4 flex items-center justify-between">
-      <div>
-        <div class="text-xs text-gray-400" data-i18n="service.priceLabel">Fixed or estimated price:</div>
-        <div id="smPrice" class="font-display font-bold text-2xl text-cyan-400 mt-0.5">$95</div>
-        <div class="text-xs text-gray-500" data-i18n="common.currencyNote">All prices are listed in US dollars (USD).</div>
-      </div>
-      <a href="#contact" onclick="closeServiceModal()" data-i18n="service.order" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-xs shadow-md hover:opacity-95">
-        Order Service →
-      </a>
-    </div>
-
-    <div>
-      <h4 class="font-bold text-white text-sm mb-3" data-i18n="service.includes">What is included in the scope:</h4>
-      <ul class="text-xs text-gray-300 space-y-2">
-        <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="service.scope.design">Custom design and technical implementation</span></li>
-        <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="service.scope.responsive">Responsive layouts for mobile, tablet, and desktop</span></li>
-        <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="service.scope.support">24/7 monitoring and 30 days of warranty support</span></li>
-        <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="service.scope.integrations">Payment, CRM, and chat integrations</span></li>
-      </ul>
-    </div>
-
-    <div class="border-t border-white/10 pt-4 flex justify-between items-center text-xs text-gray-400">
-      <span><span data-i18n="service.turnaround">Turnaround:</span> <strong data-i18n="service.duration">3–7 business days</strong></span>
-      <button onclick="closeServiceModal()" data-i18n="service.close" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300">Close</button>
-    </div>
-  </div>
-</div>
-
-
-<script>
-function openServiceModal(id) {
-  const language = document.documentElement.lang === 'en' ? 'en' : 'uk';
-  const serviceCatalogData = window.BUILDORA_I18N[language]['service.catalog'];
-  const item = serviceCatalogData[id] || serviceCatalogData[0];
-  document.getElementById('smTitle').textContent = item.n;
-  document.getElementById('smDesc').textContent = item.d;
-  document.getElementById('smPrice').textContent = item.p;
-  document.getElementById('smTag').textContent = item.cat;
-  document.getElementById('serviceDetailModal').classList.remove('hidden');
-}
-
-function closeServiceModal() {
-  document.getElementById('serviceDetailModal').classList.add('hidden');
-}
-</script>
 
 
 <!-- PREMIUM NOTIFICATION TOAST -->
@@ -1803,9 +1441,9 @@ function hideToast() {
       const progress = Math.max(0, Math.min(1, (viewportHeight - top) / (viewportHeight + height)));
       const speed = Number(layer.dataset.parallaxSpeed);
       const progressOffset = progress - 0.5;
-      const scrollOffsetY = progressOffset * speed * 2200;
+      const scrollOffsetY = progressOffset * speed * 2600;
       const offsetY = scrollOffsetY - pointerY * speed * 140;
-      const offsetX = progressOffset * speed * -440 + pointerX * speed * 200;
+      const offsetX = progressOffset * speed * -520 + pointerX * speed * 200;
       layer.dataset.parallaxOffsetY = offsetY.toFixed(2);
       layer.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0)`;
     });
