@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1c;--panel:#111a2e;--line:#22304d;--text:#e8edf7;--mut:#8d9bb8;--acc:#3dffa2;--acc2:#4d8bff;--r:14px}
+[data-theme=light]{--bg:#ffffff;--panel:#f8fafc;--line:#e2e8f0;--text:#0f172a;--mut:#475569;--acc:#059669;--acc2:#2563eb}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Onest,sans-serif;padding:0;margin:0;}
+header{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:var(--panel);position:sticky;top:0;z-index:100;}
+.logo{font:700 20px Unbounded,sans-serif;color:var(--text);text-decoration:none;}
+.logo i{color:var(--acc);font-style:normal}
+.container{max-width:800px;margin:60px auto;padding:0 20px;}
+h1{font-family:Unbounded,sans-serif;font-size:32px;color:var(--acc);margin-bottom:30px;}
+h2{font-size:24px;margin-top:40px;margin-bottom:15px;color:var(--acc2);}
+p{margin-bottom:15px;line-height:1.7;}
+ul{margin-bottom:20px;padding-left:20px;}
+li{margin-bottom:10px;}
+footer{padding:30px 20px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:60px;}
+</style>
+</head>
+<body>
+<header>
+  <a href="/en" class="logo">Buildora<i>.</i></a>
+  <div style="margin-left:auto;display:flex;align-items:center;">
+    <a href="/privacy" style="margin-right:15px;color:var(--mut);font-weight:normal;text-decoration:none;">🇺🇦 UA</a>
+    <a href="/en/privacy" style="margin-right:20px;color:var(--text);font-weight:bold;text-decoration:none;">🇬🇧 EN</a>
+    <button id="theme" style="margin-right:15px;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:16px;" aria-label="Toggle theme">◐</button>
+    <a href="/en" style="color:var(--mut);text-decoration:none;">← Back to home</a>
+  </div>
+</header>
+<div class="container">
+  <h1>Privacy Policy</h1>
+  
+  <h2>1. General Provisions</h2>
+  <p>This privacy policy sets out the procedure for receiving, storing, processing, and using users' personal data. By using our site, you agree to this policy.</p>
+  
+  <h2>2. What Data We Collect</h2>
+  <p>We collect the minimum necessary information to provide services:</p>
+  <ul>
+    <li>Name and surname</li>
+    <li>Contact phone number or Telegram/Viber</li>
+    <li>Information about your project (left in the application)</li>
+  </ul>
+  
+  <h2>3. Use of Data</h2>
+  <p>Your data is used exclusively to contact you regarding project development, consultations, and technical support.</p>
+  
+  <h2>4. Data Protection</h2>
+  <p>We do not share your personal data with third parties, except as required by law. Data is stored on secure servers.</p>
+
+</div>
+<footer>
+  <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;">
+    <div>© 2026 Buildora. All rights reserved.</div>
+    <div style="display:flex;gap:20px;font-size:13px;">
+      <a href="/en/privacy" style="color:var(--text);text-decoration:underline;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('theme').onclick=()=>{const r=document.documentElement;const isL=r.dataset.theme==='light';r.dataset.theme=isL?'dark':'light';localStorage.setItem('theme',isL?'dark':'light');};</script>
+
+</body>
+</html>

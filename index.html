@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buildora — Сайти під ключ та Telegram-боти для вашого бізнесу</title>
+  <meta name="description" content="Висококонверсійні сайти під ключ, розумні Telegram-боти з ШІ та безшовні інтеграції. Запуск за 3-7 днів.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B0F19',
+              card: '#111827',
+              surface: '#151D30',
+              border: 'rgba(255, 255, 255, 0.08)',
+              violet: '#8B5CF6',
+              cyan: '#06B6D4',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="/i18n.js" defer></script>
+  
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .glow-cyan {
+      box-shadow: 0 0 35px -8px rgba(6, 182, 212, 0.35);
+    }
+    .glow-violet {
+      box-shadow: 0 0 35px -8px rgba(139, 92, 246, 0.35);
+    }
+    .border-gradient {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-clip: padding-box;
+    }
+    .bg-mesh {
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(6, 182, 212, 0.12) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0F19] text-gray-100 antialiased bg-mesh min-h-screen flex flex-col">
+
+  <!-- Desktop & Mobile Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#0B0F19]/80 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-violet-600 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-300">
+          ⚡
+        </div>
+        <span class="font-display font-bold text-2xl tracking-tight text-white">Buildora<span class="text-cyan-400">.</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+        <a href="#services-all" class="hover:text-cyan-400 transition-colors" data-i18n="nav.services">Всі послуги</a>
+        <a href="#bots" class="hover:text-cyan-400 transition-colors" data-i18n="nav.bots">Telegram-боти</a>
+        <a href="#calculator" class="hover:text-cyan-400 transition-colors" data-i18n="nav.calculator">Калькулятор</a>
+        <a href="#cases" class="hover:text-cyan-400 transition-colors" data-i18n="nav.cases">Кейси</a>
+        <a href="#reviews" class="hover:text-cyan-400 transition-colors" data-i18n="nav.reviews">Відгуки</a>
+        <a href="#faq" class="hover:text-cyan-400 transition-colors" data-i18n="nav.faq">Питання</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <div class="flex items-center rounded-full bg-white/5 border border-white/10 p-1 text-xs" aria-label="Мова сайту">
+          <span class="px-2.5 py-1 rounded bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold" aria-current="true">UA</span>
+          <a href="/en" class="px-2.5 py-1 rounded text-gray-400 hover:text-white transition-colors">EN</a>
+        </div>
+        <a href="#calculator" class="text-xs font-semibold text-gray-300 hover:text-white px-3 py-2" data-i18n="nav.pricing">Ціни</a>
+        <a href="#contact" data-i18n="nav.order" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 transition-all duration-300 transform hover:-translate-y-0.5">
+          Замовити проект
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 focus:outline-none" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-b border-white/10 bg-[#0B0F19]/95 backdrop-blur-2xl px-4 pt-2 pb-6 space-y-3">
+      <!-- Language Switcher in Mobile Menu -->
+      <div class="flex items-center justify-between pb-2 border-b border-white/10 mb-2">
+        <span class="text-xs font-semibold text-gray-400 uppercase" data-i18n="nav.language">Мова</span>
+        <div class="flex items-center rounded-lg bg-white/5 border border-white/10 p-1 text-xs">
+          <span class="px-3 py-1 rounded bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold">🇺🇦 UA</span>
+          <a href="/en" class="px-3 py-1 rounded text-gray-400 hover:text-white transition-colors">🇬🇧 EN</a>
+        </div>
+      </div>
+      <a href="#services-all" data-i18n="nav.mobile.services" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Всі послуги</a>
+      <a href="#bots" data-i18n="nav.mobile.bots" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Telegram-боти</a>
+      <a href="#calculator" data-i18n="nav.mobile.calculator" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Калькулятор ціни</a>
+      <a href="#cases" data-i18n="nav.mobile.cases" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Кейси</a>
+      <a href="#reviews" data-i18n="nav.mobile.reviews" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Відгуки</a>
+      <a href="#faq" data-i18n="nav.mobile.faq" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5" onclick="closeMobileMenu()">Питання</a>
+      <div class="pt-2">
+        <a href="#contact" class="block w-full text-center px-4 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm shadow-md" onclick="closeMobileMenu()">
+          Замовити проект
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-grow">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-12 pb-24 md:pt-24 md:pb-32 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Hero Content Left -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              <span data-i18n="hero.kicker">Розробка під ключ • Запуск за 3–7 днів</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.12]">
+              <span data-i18n="hero.titleLead">Сайти під ключ та</span> <br class="hidden sm:inline" />
+              <span class="bg-gradient-to-r from-violet-400 via-cyan-400 to-cyan-300 bg-clip-text text-transparent">
+                <span data-i18n="hero.titleAccent">Telegram-боти</span>
+              </span> <span data-i18n="hero.titleTail">для вашого бізнесу</span>
+            </h1>
+
+            <p class="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              <span data-i18n="hero.description">Створюємо та запускаємо вебплатформи й чат-боти, які збирають заявки, приймають платежі та синхронізуються з CRM 24/7.</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+              <a href="#contact" data-i18n="nav.order" class="px-8 py-4 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold text-base shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 transform hover:-translate-y-0.5 text-center">
+                Замовити проект &rarr;
+              </a>
+              <a href="#calculator" data-i18n="hero.estimate" class="px-8 py-4 rounded-xl border border-white/10 hover:border-cyan-500/50 bg-white/5 hover:bg-white/10 text-gray-200 font-semibold text-base transition-all duration-300 text-center">
+                Розрахувати вартість
+              </a>
+            </div>
+
+            <!-- Trust Stats -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight tabular-nums py-0.5 text-white">120+</div>
+                <div class="text-xs text-gray-400" data-i18n="hero.statLaunched">Ботів і сайтів запущено</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight tabular-nums py-0.5 text-cyan-400">3–7</div>
+                <div class="text-xs text-gray-400" data-i18n="hero.statDelivery">днів до запуску</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight tabular-nums py-0.5 text-violet-400">99.8%</div>
+                <div class="text-xs text-gray-400" data-i18n="hero.statUptime">Стабільність роботи</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Mockup Visual Right (Dashboard + Bot Chat Interface) -->
+          <div class="lg:col-span-5 relative">
+            <div aria-hidden="true" data-parallax-speed="0.12" class="pointer-events-none absolute -top-8 -right-8 h-32 w-32 rounded-full bg-cyan-400/20 blur-3xl"></div>
+            <div aria-hidden="true" data-parallax-speed="-0.1" class="pointer-events-none absolute -bottom-8 -left-8 h-36 w-36 rounded-full bg-violet-500/20 blur-3xl"></div>
+            <div data-parallax-speed="-0.06" class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Glow Ambient Behind Mockup -->
+              <div data-parallax-speed="0.14" class="absolute -inset-1.5 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-3xl blur-2xl opacity-25"></div>
+
+              <div class="relative bg-gray-900/90 border border-white/10 rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-xl">
+                <!-- Mockup Header -->
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                  <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                    <span class="ml-2 font-mono text-xs text-gray-400" data-i18n="hero.workspace">Buildora • центр керування</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-400 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800/60">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span> <span data-i18n="hero.live">Наживо</span>
+                  </span>
+                </div>
+
+                <!-- Split Preview: Bot Chat & Live Dashboard Metrics -->
+                <div class="space-y-4">
+                  <!-- Metrics Row -->
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-gray-800/50 border border-white/5 rounded-xl p-3">
+                      <div class="text-xs text-gray-400" data-i18n="hero.dailyConversions">Конверсії ботів за день</div>
+                      <div class="text-xl font-bold text-white mt-1">284 <span class="text-xs font-normal text-emerald-400">+34%</span></div>
+                      <div class="w-full bg-gray-700 h-1.5 rounded-full mt-2 overflow-hidden">
+                        <div class="bg-cyan-400 h-full rounded-full" style="width: 78%"></div>
+                      </div>
+                    </div>
+                    <div class="bg-gray-800/50 border border-white/5 rounded-xl p-3">
+                      <div class="text-xs text-gray-400" data-i18n="hero.revenue">Автоматизований дохід</div>
+                      <div class="text-xl font-bold text-white mt-1">$4,820 <span class="text-xs font-normal text-cyan-400" data-i18n="hero.today">Сьогодні</span></div>
+                      <div class="w-full bg-gray-700 h-1.5 rounded-full mt-2 overflow-hidden">
+                        <div class="bg-violet-500 h-full rounded-full" style="width: 91%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bot Chat Interface Simulator -->
+                  <div class="bg-[#0B0F19] border border-white/5 rounded-xl p-3.5 space-y-3 font-sans text-xs">
+                    <div class="flex items-center gap-2 pb-2 border-b border-white/5 text-gray-400">
+                      <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                      <span class="font-semibold text-gray-200">Telegram Bot: @BuildoraOrderBot</span>
+                    </div>
+
+                    <!-- Message 1 from user -->
+                    <div class="flex justify-end">
+                      <div class="bg-violet-600/30 border border-violet-500/40 text-violet-100 rounded-lg rounded-tr-none px-3 py-2 max-w-[80%]" data-i18n="hero.userMessage">
+                        Вітаю! Хочу записатися на прийом і оплатити онлайн.
+                      </div>
+                    </div>
+
+                    <!-- Message 2 from bot -->
+                    <div class="flex justify-start">
+                      <div class="bg-gray-800/80 border border-white/10 text-gray-200 rounded-lg rounded-tl-none px-3 py-2 max-w-[85%] space-y-2">
+                        <p><span data-i18n="hero.botMessage">Чудово! 🎯 Час заброньовано на сьогодні, 16:30. Посилання для оплати готове:</span></p>
+                        <div class="flex items-center gap-2 bg-black/40 p-2 rounded border border-white/5">
+                          <span class="text-cyan-400">💳 Apple Pay / Stripe</span>
+                          <span class="ml-auto font-mono text-emerald-400 font-bold">$75.00</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Bot Action Buttons -->
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-center py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer" data-i18n="hero.confirm">
+                        ✓ Підтвердити запис
+                      </div>
+                      <div class="bg-white/5 border border-white/10 text-gray-300 text-center py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer">
+                        <span data-i18n="hero.sync">Синхронізувати з CRM</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHATBOT SOLUTIONS GRID -->
+    
+    <!-- ALL SERVICES CATALOG & INDIVIDUAL PAGES -->
+    <section id="services-all" class="py-20 border-t border-white/10 bg-[#0E1526]/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest" data-i18n="directory.kicker">Каталог послуг</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            <span data-i18n="directory.title">Готові рішення та послуги під ключ</span>
+          </h2>
+          <p class="text-gray-400 text-base">
+            <span data-i18n="directory.description">Перегляньте наші сайти, Telegram-боти та хмарні рішення. Оберіть послугу, щоб дізнатися деталі.</span>
+          </p>
+          <p class="text-xs text-gray-500" data-i18n="common.currencyNote">Усі ціни вказані в доларах США (USD).</p>
+        </div>
+
+        <!-- Service Categories Tabs / Grid -->
+        <div class="space-y-12">
+          
+          <!-- Web Solutions -->
+          <div>
+            <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+              <span class="text-xl">🌐</span>
+              <h3 class="font-display font-bold text-xl text-white" data-i18n="directory.webCategory">Сайти та інтернет-магазини</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <a href="/service-0" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="directory.businessCard">Сайт-візитка</h4>
+                  <span class="text-xs text-cyan-400 font-mono">$95</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-3" data-i18n="directory.businessCardDescription">До 5 блоків, форма зв’язку та адаптивний дизайн.</p>
+                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1" data-i18n="common.details">Детальніше →</span>
+              </a>
+
+              <a href="/service-1" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="directory.landing">Лендінг із високою конверсією</h4>
+                  <span class="text-xs text-cyan-400 font-mono">$195</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-3" data-i18n="directory.landingDescription">До 10 блоків, аналітика, піксель і структура для конверсії.</p>
+                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1" data-i18n="common.details">Детальніше →</span>
+              </a>
+
+              <a href="/service-2" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="directory.corporate">Корпоративний сайт</h4>
+                  <span class="text-xs text-cyan-400 font-mono">$365</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-3" data-i18n="directory.corporateDescription">До 8 сторінок, новини або блог, команда та базове SEO.</p>
+                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1" data-i18n="common.details">Детальніше →</span>
+              </a>
+
+              <a href="/service-3" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="directory.shop">Інтернет-магазин</h4>
+                  <span class="text-xs text-cyan-400 font-mono">$490</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-3" data-i18n="directory.shopDescription">До 100 товарів, кошик, онлайн-оплата та панель керування.</p>
+                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1" data-i18n="common.details">Детальніше →</span>
+              </a>
+            </div>
+          </div>
+
+                    <!-- Telegram Bots Pricing Tiers -->
+          <div>
+            <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+              <span class="text-xl">🤖</span>
+              <h3 class="font-display font-bold text-xl text-white" data-i18n="directory.botPackages">Telegram-боти: Тарифи та готові рішення</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              
+              <!-- Тариф 1: Базовий -->
+              <div class="rounded-2xl bg-gray-900/80 border border-white/10 hover:border-cyan-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 group">
+                <div>
+                  <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
+                      <span data-i18n="pricing.startTier">Старт / Швидкий запуск</span>
+                    </span>
+                    <span class="shrink-0 text-2xl">⚡</span>
+                  </div>
+                  <h4 class="font-display font-bold text-2xl text-white mb-1" data-i18n="pricing.tier1">Тариф 1: Базовий</h4>
+                  <div class="font-display font-bold text-3xl text-cyan-400 mb-3"> – </div>
+                  <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
+                    Закриває базову комунікацію та первинну кваліфікацію лідів без складного бекенду. Запуск за 2–3 дні.
+                  </p>
+                  
+                  <div class="border-t border-white/10 pt-5 space-y-3 mb-8">
+                    <div class="text-xs font-semibold text-gray-300 uppercase tracking-wider" data-i18n="pricing.includes">Що входить:</div>
+                    <ul class="text-xs sm:text-sm text-gray-300 space-y-2.5">
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Авто-відповідач 24/7</strong> (FAQ, контакти, графік роботи)</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Простий лід-квіз</strong> або опитування клієнта</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Базові ручні розсилки</strong> по базі користувачів</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Пересилка лідів і заявок</strong> менеджеру в окремий чат</span></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10">
+                  <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                    Обрати Базовий &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <!-- Тариф 2: Бізнес -->
+              <div class="rounded-2xl bg-gray-900/90 border border-violet-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-2xl shadow-violet-500/10 group relative">
+                <div class="absolute -top-3 right-6 bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                  <span data-i18n="pricing.popular">Популярний вибір</span>
+                </div>
+                <div>
+                  <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-violet-400 bg-violet-500/10 border border-violet-500/20 px-3 py-1 rounded-full">
+                      <span data-i18n="pricing.businessTier">Pro / Продажі та CRM</span>
+                    </span>
+                    <span class="shrink-0 text-2xl">🚀</span>
+                  </div>
+                  <h4 class="font-display font-bold text-2xl text-white mb-1" data-i18n="pricing.tier2">Тариф 2: Бізнес</h4>
+                  <div class="font-display font-bold text-3xl text-violet-400 mb-3"> – </div>
+                  <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
+                    Повноцінний інструмент лідогенерації, регулярного продажу та закриття операційки без людських помилок.
+                  </p>
+                  
+                  <div class="border-t border-white/10 pt-5 space-y-3 mb-8">
+                    <div class="text-xs font-semibold text-gray-300 uppercase tracking-wider" data-i18n="pricing.includes">Що входить:</div>
+                    <ul class="text-xs sm:text-sm text-gray-300 space-y-2.5">
+                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Каталог товарів/послуг</strong> або меню з кошиком</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Онлайн-оплата</strong> (карти, LiqPay/WayForPay, рекурентні підписки на закриті канали)</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Календар бронювань</strong> (запис на час, слоти для послуг)</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Інтеграція з CRM</strong> (Google Таблиці, KeyCRM, Notion тощо)</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-violet-400 font-bold mt-0.5">✓</span> <span><strong>Сегментація аудиторії</strong> та тригерні ланцюжки повідомлень</span></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10">
+                  <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold text-xs shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-1.5">
+                    Обрати Бізнес &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <!-- Тариф 3: Enterprise -->
+              <div class="rounded-2xl bg-gray-900/80 border border-white/10 hover:border-cyan-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 group">
+                <div>
+                  <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
+                      <span data-i18n="pricing.enterpriseTier">Індивідуально / Екосистема</span>
+                    </span>
+                    <span class="shrink-0 text-2xl">👑</span>
+                  </div>
+                  <h4 class="font-display font-bold text-2xl text-white mb-1" data-i18n="pricing.tier3">Тариф 3: Підприємство</h4>
+                  <div class="font-display font-bold text-3xl text-cyan-400 mb-3 whitespace-nowrap">від $200+</div>
+                  <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
+                    Кастомне технологічне рішення під ключ, що замінює окремий додаток або сайт для вашого бізнесу.
+                  </p>
+                  
+                  <div class="border-t border-white/10 pt-5 space-y-3 mb-8">
+                    <div class="text-xs font-semibold text-gray-300 uppercase tracking-wider" data-i18n="pricing.includes">Що входить:</div>
+                    <ul class="text-xs sm:text-sm text-gray-300 space-y-2.5">
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Telegram Mini App (TMA)</strong> — повноцінний UI-магазин або сервіс всередині месенджера</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Власний розумний AI-асистент</strong> на базі ChatGPT/Claude із базою знань компанії</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Крипто-платіжні шлюзи</strong> та кастомні фінтех-інтеграції</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Складні кабінети користувачів</strong>, курси, LMS-платформи чи системи тікетів</span></li>
+                      <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-bold mt-0.5">✓</span> <span><strong>Глибока синхронізація через API</strong> із внутрішніми базами даних та складським обліком</span></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10">
+                  <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span data-i18n="pricing.orderEnterprise">Замовити тариф «Підприємство» →</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Managed Hosting & Servers -->
+          <div>
+            <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+              <span class="text-xl">☁️</span>
+              <h3 class="font-display font-bold text-xl text-white" data-i18n="directory.hostingCategory">Хмарний хостинг та доменна інфраструктура</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <a href="/service-24" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="hosting.start">Початковий хмарний тариф</h4>
+                  <span class="text-xs text-cyan-400 font-mono">$4 / mo</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-3">10 ГБ NVMe, 1 сайт, безкоштовний SSL та щоденні бекапи.</p>
+                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1">Обрати тариф &rarr;</span>
+              </a>
+
+              <a href="/service-25" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="hosting.business">Хмарний тариф для бізнесу</h4>
+                  <span class="text-xs text-cyan-400 font-mono">$8 / mo</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-3">30 ГБ NVMe, 5 сайтів, пріоритетна підтримка, DDoS-захист.</p>
+                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1">Обрати тариф &rarr;</span>
+              </a>
+
+              <a href="/service-26" class="block p-5 rounded-2xl bg-gray-900/60 border border-white/10 hover:border-cyan-500/50 hover:bg-gray-800/60 transition-all group">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="hosting.dedicated">Виділений сервер</h4>
+                  <span class="text-xs text-cyan-400 font-mono">$18 / mo</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-3">100 ГБ NVMe, безліміт сайтів, виділені ресурси сервера.</p>
+                <span class="text-[11px] text-gray-500 group-hover:text-gray-300 flex items-center gap-1">Обрати тариф &rarr;</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="bots" class="py-20 border-t border-white/10 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="text-xs font-bold text-violet-400 uppercase tracking-widest" data-i18n="bots.kicker">Автономні бізнес-процеси</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+          <span data-i18n="bots.title">Рішення чат-ботів для будь-яких процесів</span>
+          </h2>
+          <p class="text-gray-400 text-base sm:text-lg">
+            <span data-i18n="bots.description">Автоматизуйте рутинні процеси за допомогою Telegram- і вебботів, що обслуговують клієнтів 24/7.</span>
+          </p>
+          <p class="text-xs text-gray-500" data-i18n="common.currencyNote">Усі ціни вказані в доларах США (USD).</p>
+        </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- Card 1: Order Processing -->
+          <div class="bg-gray-900/60 border border-white/10 hover:border-cyan-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 group">
+            <a href="/order-processing-bot" class="block flex-1">
+              <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
+                <div class="shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  🛍️
+                </div>
+                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                  <span data-i18n="bots.ecommerce">Електронна комерція</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-cyan-400 transition-colors">Бот прийому та оплати замовлень</h3>
+              <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                Повноцінний каталог товарів, інтерактивний кошик, оплата картками та автоматичні сповіщення курʼєрам.
+              </p>
+              <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Каталог товарів у Telegram Mini App</li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Apple Pay, Google Pay, Stripe</li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Автоматичне формування фіскальних чеків</li>
+              </ul>
+            </a>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-gray-400 block" data-i18n="common.startingFrom">Від</span>
+                <span class="font-display font-bold text-xl text-white">&#36;180 <span class="text-xs font-normal text-gray-400">/ 5 днів</span></span>
+              </div>
+              <a href="/order-processing-bot" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white text-xs font-bold transition-all flex items-center gap-1">
+                <span data-i18n="common.details">Детальніше →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: Support/FAQ -->
+          <div class="bg-gray-900/60 border border-white/10 hover:border-violet-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/10 group">
+            <a href="/support-faq-bot" class="block flex-1">
+              <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
+                <div class="shrink-0 w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  💬
+                </div>
+                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                  <span data-i18n="bots.aiSupport">Підтримка з ШІ</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-violet-400 transition-colors">Бот техпідтримки та FAQ (24/7)</h3>
+              <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                Цілодобові розумні від   повід   і на основі бази знань компанії. Зменшує навантаження на підтримку до 75%.
+              </p>
+              <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> База знань на базі ChatGPT / LLM </li>
+                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Миттєва передача складних запитів живому оператору</li>
+                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Автоматичний переклад на 50+ мов</li>
+              </ul>
+            </a>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-gray-400 block" data-i18n="common.startingFrom">Від</span>
+                <span class="font-display font-bold text-xl text-white">&#36;140 <span class="text-xs font-normal text-gray-400">/ 3 дні</span></span>
+              </div>
+              <a href="/support-faq-bot" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white text-xs font-bold transition-all flex items-center gap-1">
+                <span data-i18n="common.details">Детальніше →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Appointment Booking -->
+          <div class="bg-gray-900/60 border border-cyan-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-cyan-500/5 group relative">
+            <div class="absolute -top-3 right-6 bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+              <span data-i18n="bots.popular">Популярний вибір</span>
+            </div>
+            <a href="/appointment-booking-bot" class="block flex-1">
+              <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
+                <div class="shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  📅
+                </div>
+                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                  <span data-i18n="bots.salons">Послуги та салони</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-cyan-400 transition-colors">Бот онлайн-запису та бронювання</h3>
+              <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                Вибір барбера/спеціаліста, синхронізація з Google Calendar, нагадування та передоплата для салонів і клінік.
+              </p>
+              <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Двостороння синхронізація з Google Calendar</li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> SMS та Telegram нагадування за 2 години до візиту</li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="bots.noShowProtection">Збір передоплати, щоб уникнути неявок</span></li>
+              </ul>
+            </a>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-gray-400 block" data-i18n="common.startingFrom">Від</span>
+                <span class="font-display font-bold text-xl text-white">&#36;230 <span class="text-xs font-normal text-gray-400">/ 5 днів</span></span>
+              </div>
+              <a href="/appointment-booking-bot" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white text-xs font-bold transition-all flex items-center gap-1">
+                <span data-i18n="common.details">Детальніше →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 4: CRM / Notifications -->
+          <div class="bg-gray-900/60 border border-white/10 hover:border-violet-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/10 group">
+            <a href="/crm-lead-notification-bot" class="block flex-1">
+              <div class="flex min-w-0 items-center justify-between gap-3 mb-4">
+                <div class="shrink-0 w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  ⚡
+                </div>
+                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                  <span data-i18n="bots.enterprise">Для бізнесу</span>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-violet-400 transition-colors">Бот сповіщень та інтеграції з CRM</h3>
+              <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                Миттєва передача лідів із сайтів та реклами у робочі Telegram-чати, CRM-системи, HubSpot або Notion.
+              </p>
+              <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Миттєві сповіщення про нову заявку за 2 секунди</li>
+                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Повна інтеграція через Webhooks, Zapier, n8n</li>
+                <li class="flex items-center gap-2"><span class="text-violet-400">✓</span> Розподіл лідів за менеджерами та ролями</li>
+              </ul>
+            </a>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-gray-400 block" data-i18n="common.startingFrom">Від</span>
+                <span class="font-display font-bold text-xl text-white">&#36;310 <span class="text-xs font-normal text-gray-400">/ 7 днів</span></span>
+              </div>
+              <a href="/crm-lead-notification-bot" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-black border border-white/10 hover:border-cyan-500 text-white text-xs font-bold transition-all flex items-center gap-1">
+                <span data-i18n="common.details">Детальніше →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE STEP-BY-STEP CALCULATOR -->
+    <section id="calculator" class="py-20 border-t border-white/10 bg-[#0E1526]/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest" data-i18n="calculator.kicker">Прозоре ціноутворення</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            <span data-i18n="calculator.title">Інтерактивний калькулятор вартості</span>
+          </h2>
+          <p class="text-gray-400 text-base">
+            <span data-i18n="calculator.description">Оберіть потрібне рішення за 4 кроки та отримайте попередній розрахунок без прихованих платежів.</span>
+          </p>
+          <p class="text-xs text-gray-500" data-i18n="common.currencyNote">Усі ціни вказані в доларах США (USD).</p>
+        </div>
+
+        <!-- 4-Step Calculator Shell -->
+        <div class="max-w-4xl mx-auto bg-gray-900/80 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
+          
+          <!-- Stepper Headers -->
+          <div class="grid grid-cols-4 gap-2 pb-8 border-b border-white/10 mb-8 text-center">
+            <div id="stepTab1" class="border-b-2 border-cyan-400 pb-2 text-cyan-400 font-semibold text-xs sm:text-sm" aria-current="step">
+              <span data-i18n="calculator.step1">1. Базовий продукт</span>
+            </div>
+            <div id="stepTab2" class="border-b-2 border-transparent pb-2 text-slate-300 font-semibold text-xs sm:text-sm">
+              <span data-i18n="calculator.step2">2. Основні функції</span>
+            </div>
+            <div id="stepTab3" class="border-b-2 border-transparent pb-2 text-slate-300 font-semibold text-xs sm:text-sm">
+              <span data-i18n="calculator.step3">3. Додаткові опції</span>
+            </div>
+            <div id="stepTab4" class="border-b-2 border-transparent pb-2 text-slate-300 font-semibold text-xs sm:text-sm">
+              <span data-i18n="calculator.step4">4. Підсумок і заявка</span>
+            </div>
+          </div>
+
+          <!-- Step 1: Base Service -->
+          <div id="stepContent1" class="space-y-4">
+            <h3 class="font-display font-bold text-lg text-white mb-3" data-i18n="calculator.chooseBase">Оберіть базове рішення:</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="calc-card relative p-5 rounded-xl border border-cyan-500 ring-1 ring-cyan-400 bg-cyan-950/20 cursor-pointer block transition-all">
+                <input type="radio" name="base_service" value="telegram_bot" checked class="sr-only peer" onchange="setBaseService('telegram_bot', 200, 'Telegram-бот', this)">
+                <span class="calc-check absolute top-4 right-4 inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-400 text-sm font-bold text-slate-950" aria-hidden="true">✓</span>
+                <div class="text-2xl mb-2">🤖</div>
+                <div class="font-bold text-white text-base" data-i18n="calculator.telegramBot">Telegram-бот</div>
+                <div class="text-xs text-gray-400 mt-1" data-i18n="calculator.telegramBotDescription">Автоматизація процесів і спілкування з клієнтами</div>
+                <div class="text-cyan-400 font-bold text-sm mt-3">Від $200</div>
+              </label>
+
+              <label class="calc-card relative p-5 rounded-xl border border-white/10 hover:border-white/20 bg-gray-800/40 cursor-pointer block transition-all">
+                <input type="radio" name="base_service" value="landing_page" class="sr-only peer" onchange="setBaseService('landing_page', 250, 'Лендінг', this)">
+                <span class="calc-check absolute top-4 right-4 hidden inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-400 text-sm font-bold text-slate-950" aria-hidden="true">✓</span>
+                <div class="text-2xl mb-2">🚀</div>
+                <div class="font-bold text-white text-base" data-i18n="calculator.landing">Лендінг</div>
+                <div class="text-xs text-gray-400 mt-1" data-i18n="calculator.landingDescription">Сучасний односторінковий сайт, що допомагає залучати клієнтів</div>
+                <div class="text-cyan-400 font-bold text-sm mt-3">Від $250</div>
+              </label>
+
+              <label class="calc-card relative p-5 rounded-xl border border-white/10 hover:border-white/20 bg-gray-800/40 cursor-pointer block transition-all">
+                <input type="radio" name="base_service" value="full_bundle" class="sr-only peer" onchange="setBaseService('full_bundle', 420, 'Сайт + Telegram-бот', this)">
+                <span class="calc-check absolute top-4 right-4 hidden inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-400 text-sm font-bold text-slate-950" aria-hidden="true">✓</span>
+                <div class="text-2xl mb-2">⚡</div>
+                <div class="font-bold text-white text-base" data-i18n="calculator.bundle">Сайт + Telegram-бот</div>
+                <div class="text-xs text-gray-400 mt-1" data-i18n="calculator.bundleDescription">Повне рішення для вашого бізнесу (вигідніше разом)</div>
+                <div class="text-cyan-400 font-bold text-sm mt-3">Від $420</div>
+              </label>
+            </div>
+            <p class="pt-3 text-sm text-gray-300"><span data-i18n="calculator.baseEstimate">Базова вартість:</span> <strong id="calcBasePreview" class="text-cyan-400">від $200</strong></p>
+            
+            <div class="flex justify-end pt-6">
+              <button onclick="goToStep(2)" data-i18n="calculator.nextFeatures" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm hover:opacity-95">
+                Далі: Обрати функції &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Feature Selection -->
+          <div id="stepContent2" class="space-y-4 hidden">
+            <h3 class="font-display font-bold text-lg text-white mb-3" data-i18n="calculator.chooseFeatures">Оберіть додаткові функції:</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="featuresList">
+              <label class="p-4 rounded-xl border border-white/10 bg-gray-800/40 flex items-center justify-between cursor-pointer hover:border-cyan-500/40 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" onchange="toggleFeature('Онлайн-оплата картками', 80, this.checked)" class="w-4 h-4 rounded text-cyan-500 accent-cyan-500">
+                  <span class="text-sm font-medium text-gray-200" data-i18n="calculator.featurePayments">Онлайн-оплата картками (Apple Pay, Google Pay, Stripe)</span>
+                </div>
+                <span class="text-xs font-mono text-cyan-400">+$80</span>
+              </label>
+
+              <label class="p-4 rounded-xl border border-white/10 bg-gray-800/40 flex items-center justify-between cursor-pointer hover:border-cyan-500/40 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" onchange="toggleFeature('Двостороння інтеграція з CRM', 70, this.checked)" class="w-4 h-4 rounded text-cyan-500 accent-cyan-500">
+                  <span class="text-sm font-medium text-gray-200" data-i18n="calculator.featureCrm">Двостороння інтеграція з CRM (HubSpot, Notion, Google Таблиці)</span>
+                </div>
+                <span class="text-xs font-mono text-cyan-400">+$70</span>
+              </label>
+
+              <label class="p-4 rounded-xl border border-white/10 bg-gray-800/40 flex items-center justify-between cursor-pointer hover:border-cyan-500/40 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" onchange="toggleFeature('Мінізастосунок Telegram', 110, this.checked)" class="w-4 h-4 rounded text-cyan-500 accent-cyan-500">
+                  <span class="text-sm font-medium text-gray-200" data-i18n="calculator.featureMiniApp">Мінізастосунок Telegram (магазин усередині месенджера)</span>
+                </div>
+                <span class="text-xs font-mono text-cyan-400">+$110</span>
+              </label>
+
+              <label class="p-4 rounded-xl border border-white/10 bg-gray-800/40 flex items-center justify-between cursor-pointer hover:border-cyan-500/40 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" onchange="toggleFeature('База знань з AI-асистентом', 120, this.checked)" class="w-4 h-4 rounded text-cyan-500 accent-cyan-500">
+                  <span class="text-sm font-medium text-gray-200" data-i18n="calculator.featureAi">База знань з AI-асистентом для вашого бізнесу</span>
+                </div>
+                <span class="text-xs font-mono text-cyan-400">+$120</span>
+              </label>
+            </div>
+
+            <div class="flex justify-between pt-6">
+              <button onclick="goToStep(1)" data-i18n="calculator.back" class="px-5 py-2.5 rounded-xl border border-white/10 text-gray-300 font-semibold text-sm hover:bg-white/5">
+                &larr; Назад
+              </button>
+              <button onclick="goToStep(3)" data-i18n="calculator.nextAddons" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm hover:opacity-95">
+                Далі: Додаткові опції &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Add-ons -->
+          <div id="stepContent3" class="space-y-4 hidden">
+            <h3 class="font-display font-bold text-lg text-white mb-3" data-i18n="calculator.chooseAddons">Додаткові послуги та швидкість запуску:</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="p-4 rounded-xl border border-white/10 bg-gray-800/40 flex items-center justify-between cursor-pointer hover:border-violet-500/40 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" onchange="toggleAddon('Експрес-запуск', 95, this.checked)" class="w-4 h-4 rounded text-violet-500 accent-violet-500">
+                  <span class="text-sm font-medium text-gray-200" data-i18n="calculator.addonExpress">Експрес-запуск (до 48 годин)</span>
+                </div>
+                <span class="text-xs font-mono text-violet-400">+$95</span>
+              </label>
+
+              <label class="p-4 rounded-xl border border-white/10 bg-gray-800/40 flex items-center justify-between cursor-pointer hover:border-violet-500/40 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" onchange="toggleAddon('Хмарний хостинг на рік', 60, this.checked)" class="w-4 h-4 rounded text-violet-500 accent-violet-500">
+                  <span class="text-sm font-medium text-gray-200" data-i18n="calculator.addonHosting">Хмарний хостинг на рік, домен та SSL</span>
+                </div>
+                <span class="text-xs font-mono text-violet-400">+$60</span>
+              </label>
+
+              <label class="p-4 rounded-xl border border-white/10 bg-gray-800/40 flex items-center justify-between cursor-pointer hover:border-violet-500/40 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" onchange="toggleAddon('Пріоритетна техпідтримка (3 місяці)', 50, this.checked)" class="w-4 h-4 rounded text-violet-500 accent-violet-500">
+                  <span class="text-sm font-medium text-gray-200" data-i18n="calculator.addonSupport">3 місяці пріоритетної підтримки та виправлення помилок</span>
+                </div>
+                <span class="text-xs font-mono text-violet-400">+$50</span>
+              </label>
+
+              <label class="p-4 rounded-xl border border-white/10 bg-gray-800/40 flex items-center justify-between cursor-pointer hover:border-violet-500/40 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" onchange="toggleAddon('Багатомовні тексти та інтерфейс', 45, this.checked)" class="w-4 h-4 rounded text-violet-500 accent-violet-500">
+                  <span class="text-sm font-medium text-gray-200" data-i18n="calculator.addonLocalization">Багатомовні тексти та інтерфейс</span>
+                </div>
+                <span class="text-xs font-mono text-violet-400">+$45</span>
+              </label>
+            </div>
+
+            <div class="flex justify-between pt-6">
+              <button onclick="goToStep(2)" data-i18n="calculator.back" class="px-5 py-2.5 rounded-xl border border-white/10 text-gray-300 font-semibold text-sm hover:bg-white/5">
+                &larr; Назад
+              </button>
+              <button onclick="goToStep(4)" data-i18n="calculator.review" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm hover:opacity-95">
+                Розрахувати та переглянути &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Instant Breakdown & Lead Submit -->
+          <div id="stepContent4" class="space-y-6 hidden">
+            <div class="bg-gray-800/60 border border-white/10 rounded-2xl p-6">
+              <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 pb-4 border-b border-white/10">
+                <div>
+                  <div class="text-xs text-gray-400 uppercase font-semibold" data-i18n="calculator.estimateLabel">Розрахована вартість проєкту:</div>
+                  <div class="font-display text-3xl font-bold text-white mt-0.5">
+                    <span data-i18n="calculator.total">Всього:</span> <span id="calcFinalPrice" class="text-cyan-400">$200</span>
+                  </div>
+                </div>
+                <span class="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 self-start sm:self-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> <span data-i18n="calculator.paymentSplit">50% передоплата, 50% після успішного запуску</span>
+                </span>
+              </div>
+
+              <!-- Selected Items Summary -->
+              <div class="pt-4">
+                <div class="text-xs font-semibold text-gray-400 mb-2" data-i18n="calculator.scopeIncluded">Що входить у вартість:</div>
+                <ul id="calcSummaryList" class="text-xs text-gray-300 space-y-1.5">
+                  <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Індивід   уальний Telegram-бот ($200)</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Direct Submit Form -->
+            <form id="calcSubmitForm" onsubmit="handleCalcSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-400 uppercase mb-1" data-i18n="contact.name">Ваше імʼя</label>
+                  <input type="text" id="calcName" required data-i18n-placeholder="calculator.namePlaceholder" placeholder="Олександр" class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-400 uppercase mb-1" data-i18n="contact.phone">Telegram або номер телефону</label>
+                  <input type="text" id="calcContact" required data-i18n-placeholder="calculator.phonePlaceholder" placeholder="@username або +380 (99) 000-00-00" class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+              </div>
+
+              <div class="flex justify-between items-center pt-2">
+                <button type="button" onclick="goToStep(3)" class="px-5 py-2.5 rounded-xl border border-white/10 text-gray-300 font-semibold text-sm hover:bg-white/5">
+                  <span data-i18n="calculator.modify">&larr; Змінити параметри</span>
+                </button>
+                <button type="submit" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 transition-all">
+                  <span data-i18n="calculator.submitLocked">Надіслати заявку та зафіксувати ціну</span>
+                </button>
+              </div>
+              <div id="calcSuccessMsg" class="hidden text-center text-sm font-semibold text-emerald-400 pt-2">
+                <span data-i18n="calculator.successInline">✓ Заявку надіслано! Інженер Buildora звʼяжеться з вами протягом 30 хвилин.</span>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. CASE STUDIES / PROOF -->
+    <section id="cases" class="py-20 border-t border-white/10 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="text-xs font-bold text-violet-400 uppercase tracking-widest" data-i18n="cases.kicker">Реальні результати</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            <span data-i18n="cases.title">Наші кейси та досягнення</span>
+          </h2>
+          <p class="text-gray-400 text-base">
+            <span data-i18n="cases.description">Реальні впровадження, що забезпечують вимірюваний прибуток, зменшення витрат та зростання конверсії.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Case 1 -->
+          <a href="/case-0" class="block bg-gray-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group">
+            <div class="relative h-48 bg-gradient-to-tr from-cyan-900/40 to-slate-900 flex items-center justify-center p-6 border-b border-white/10 overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(#06b6d4_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+              <div class="relative z-10 text-center">
+                <span class="text-4xl mb-2 block">☕</span>
+                <span class="font-display font-bold text-white text-lg">Zerno Coffee Supply</span>
+                <span class="text-xs text-cyan-400 block mt-1" data-i18n="cases.ecommerce">Інтернет-магазин • регулярні підписки</span>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">Next.js</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">Stripe</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">Telegram Bot</span>
+                </div>
+                <h3 class="font-bold text-lg text-white mb-2" data-i18n="cases.orderTitle">Автоматизований онлайн-магазин і доставка курʼєрам</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                  <span data-i18n="cases.zernoDescription">Інтернет-магазин під ключ з Apple Pay та автоматичним Telegram-ботом для щоденного відправлення замовлень на склад обсмажки.</span>
+                </p>
+              </div>
+                            <div class="mt-4 mb-3">
+                <span class="w-full py-2 px-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-semibold text-xs flex items-center justify-center gap-1.5 group-hover:bg-cyan-500 group-hover:text-black transition-all">
+                  <span data-i18n="cases.readFull">Читати детальний кейс →</span>
+                </span>
+              </div>
+              <div class="pt-4 border-t border-white/10 grid grid-cols-2 gap-2 text-center">
+                <div class="bg-white/5 p-2 rounded-lg">
+                  <div class="font-bold text-cyan-400 text-lg">+140%</div>
+                  <div class="text-[10px] text-gray-400 uppercase" data-i18n="cases.zernoMetric1">Ріст замовлень у перший місяць</div>
+                </div>
+                <div class="bg-white/5 p-2 rounded-lg">
+                  <div class="font-bold text-emerald-400 text-lg">6 Днів</div>
+                  <div class="text-[10px] text-gray-400 uppercase" data-i18n="cases.zernoMetric2">Від ідеї до першої оплати</div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Case 2 -->
+          <a href="/case-1" class="block bg-gray-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-violet-500/40 transition-all duration-300 flex flex-col justify-between group">
+            <div class="relative h-48 bg-gradient-to-tr from-violet-900/40 to-slate-900 flex items-center justify-center p-6 border-b border-white/10 overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(#8b5cf6_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+              <div class="relative z-10 text-center">
+                <span class="text-4xl mb-2 block">✂️</span>
+                <span class="font-display font-bold text-white text-lg">Boroda Barbershop Chain</span>
+                <span class="text-xs text-violet-400 block mt-1" data-i18n="cases.borodaCategory">Автоматизований запис та бот депозитів</span>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">Telegram WebApp</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5" data-i18n="cases.googleCalendar">Google Календар</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">CRM API</span>
+                </div>
+                <h3 class="font-bold text-lg text-white mb-2" data-i18n="cases.bookingTitle">Запис без дзвінків адміністратору</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                  <span data-i18n="cases.borodaDescription">Клієнти самостійно обирають барбера, вільний час та вносять передоплату прямо в Telegram.</span>
+                </p>
+              </div>
+                            <div class="mt-4 mb-3">
+                <span class="w-full py-2 px-3 rounded-xl bg-violet-500/10 border border-violet-500/30 text-violet-400 font-semibold text-xs flex items-center justify-center gap-1.5 group-hover:bg-violet-600 group-hover:text-white transition-all">
+                  <span data-i18n="cases.readFull">Читати детальний кейс →</span>
+                </span>
+              </div>
+              <div class="pt-4 border-t border-white/10 grid grid-cols-2 gap-2 text-center">
+                <div class="bg-white/5 p-2 rounded-lg">
+                  <div class="font-bold text-violet-400 text-lg">-85%</div>
+                  <div class="text-[10px] text-gray-400 uppercase" data-i18n="cases.borodaMetric1">Дзвінків на рецепцію</div>
+                </div>
+                <div class="bg-white/5 p-2 rounded-lg">
+                  <div class="font-bold text-cyan-400 text-lg" data-i18n="cases.noShows">Жодної неявки</div>
+                  <div class="text-[10px] text-gray-400 uppercase" data-i18n="cases.borodaMetric2">Завдяки депозиту та SMS</div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Case 3 -->
+          <a href="/case-2" class="block bg-gray-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group">
+            <div class="relative h-48 bg-gradient-to-tr from-cyan-900/40 to-slate-900 flex items-center justify-center p-6 border-b border-white/10 overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(#06b6d4_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+              <div class="relative z-10 text-center">
+                <span class="text-4xl mb-2 block">🚛</span>
+                <span class="font-display font-bold text-white text-lg">Omni Trans Logistics</span>
+                <span class="text-xs text-cyan-400 block mt-1" data-i18n="cases.omniCategory">Корпоративний портал та диспетчеризація</span>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">React</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">Tailwind</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">Webhooks / n8n</span>
+                </div>
+                <h3 class="font-bold text-lg text-white mb-2" data-i18n="cases.logisticsTitle">Автоматизований прийом і маршрутизація вантажів</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                  <span data-i18n="cases.omniDescription">Багатосторінковий портал з калькулятором фрахту, який передає заявки напряму в закритий диспетчерський Telegram-канал.</span>
+                </p>
+              </div>
+                            <div class="mt-4 mb-3">
+                <span class="w-full py-2 px-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-semibold text-xs flex items-center justify-center gap-1.5 group-hover:bg-cyan-500 group-hover:text-black transition-all">
+                  <span data-i18n="cases.readFull">Читати детальний кейс →</span>
+                </span>
+              </div>
+              <div class="pt-4 border-t border-white/10 grid grid-cols-2 gap-2 text-center">
+                <div class="bg-white/5 p-2 rounded-lg">
+                  <div class="font-bold text-cyan-400 text-lg">12 sec</div>
+                  <div class="text-[10px] text-gray-400 uppercase">Швидкість передачі ліда диспетчеру</div>
+                </div>
+                <div class="bg-white/5 p-2 rounded-lg">
+                  <div class="font-bold text-emerald-400 text-lg">4x</div>
+                  <div class="text-[10px] text-gray-400 uppercase">Пропускна здатність заявок</div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+        <!-- Explore All Portfolio Work Actions -->
+        <div class="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-gray-900/90 via-[#111827] to-gray-900/90 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl backdrop-blur-xl">
+          <div class="space-y-1 text-center sm:text-left">
+            <div class="font-display font-bold text-xl text-white" data-i18n="reviews.portfolioTitle">Переглянути всі виконані проєкти</div>
+              <p class="text-gray-400 text-xs sm:text-sm" data-i18n="reviews.portfolioDescription">Ознайомтеся з детальною архітектурою, показниками ROI та стеком реалізованих рішень.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <a href="/case-0" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 transition-colors">
+              ☕ Zerno Coffee
+            </a>
+            <a href="/case-1" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 transition-colors">
+              ✂️ Boroda Barbershop
+            </a>
+            <a href="/case-2" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 transition-colors">
+              🚛 Omni Trans
+            </a>
+            <a href="#services-all" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-bold text-xs shadow-lg shadow-cyan-500/20 transition-all">
+              <span data-i18n="reviews.allServices">Всі 27 послуг →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REVIEWS -->
+    <section id="reviews" class="py-20 border-t border-white/10 bg-[#0E1526]/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest" data-i18n="reviews.kicker">Відгуки клієнтів</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            <span data-i18n="reviews.title">Нам довіряють підприємці та бізнеси</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-gray-900/60 border border-white/10 rounded-2xl p-6 space-y-4">
+            <div class="flex text-amber-400 text-sm">★★★★★</div>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              <span data-i18n="reviews.review1">«Сайт та бот запустили рівно за 4 дні. Вартість була прозорою з першої консультації — жодних прихованих доплат чи сюрпризів.»</span>
+            </p>
+            <div class="pt-3 border-t border-white/5">
+              <div class="font-bold text-white text-sm" data-i18n="reviews.author1">Олена Ростова</div>
+              <div class="text-xs text-gray-400" data-i18n="reviews.author1Role">Співвласниця обсмажувального виробництва та кав’ярень</div>
+            </div>
+          </div>
+
+          <div class="bg-gray-900/60 border border-white/10 rounded-2xl p-6 space-y-4">
+            <div class="flex text-amber-400 text-sm">★★★★★</div>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              <span data-i18n="reviews.review2">«Telegram-бот від Buildora автоматизував понад 70% рутинних запитань та записів. Наші адміністратори можуть займатися клієнтами в залі.»</span>
+            </p>
+            <div class="pt-3 border-t border-white/5">
+              <div class="font-bold text-white text-sm" data-i18n="reviews.author2">Андрій Бойко</div>
+              <div class="text-xs text-gray-400" data-i18n="reviews.author2Role">Керівник операцій мережі Boroda Barbershop</div>
+            </div>
+          </div>
+
+          <div class="bg-gray-900/60 border border-white/10 rounded-2xl p-6 space-y-4">
+            <div class="flex text-amber-400 text-sm">★★★★★</div>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              <span data-i18n="reviews.review3">«Бездоганна технічна реалізація. Швидкий CDN-хостинг, ідеальна мобільна версія та жодного збою під час активних рекламних кампаній.»</span>
+            </p>
+            <div class="pt-3 border-t border-white/5">
+              <div class="font-bold text-white text-sm" data-i18n="reviews.author3">Марина Шевченко</div>
+              <div class="text-xs text-gray-400" data-i18n="reviews.role">Керівник з маркетингу зростання, Omni Logistics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ ACCORDION -->
+    <section id="faq" class="py-20 border-t border-white/10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 space-y-3">
+          <div class="text-xs font-bold text-violet-400 uppercase tracking-widest" data-i18n="faq.kicker">Поширені запитання</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            <span data-i18n="faq.title">Поширені запитання (FAQ)</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="group bg-gray-900/60 border border-white/10 rounded-xl p-5 cursor-pointer">
+            <summary class="font-semibold text-white flex justify-between items-center select-none text-base">
+              <span data-i18n="faq.q1">Що відбувається після запуску? Чи надаєте підтримку?</span>
+              <span class="text-cyan-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              <span data-i18n="faq.a1">Ми передаємо повний доступ та права власності, проводимо відеоінструктаж для команди та надаємо 30 днів безкоштовної технічної підтримки й гарантії.</span>
+            </p>
+          </details>
+
+          <details class="group bg-gray-900/60 border border-white/10 rounded-xl p-5 cursor-pointer">
+            <summary class="font-semibold text-white flex justify-between items-center select-none text-base">
+              <span data-i18n="faq.q2">Чи можна адаптувати дизайн строго під наш брендбук?</span>
+              <span class="text-cyan-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              <span data-i18n="faq.a2">Так, на 100%. Фірмові кольори, типографіка, логотипи та стиль комунікації враховуються в кожному проєкті.</span>
+            </p>
+          </details>
+
+          <details class="group bg-gray-900/60 border border-white/10 rounded-xl p-5 cursor-pointer">
+            <summary class="font-semibold text-white flex justify-between items-center select-none text-base">
+              <span data-i18n="faq.q3">Кому належать права на сайт, домен та Telegram-ботів?</span>
+              <span class="text-cyan-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              <span data-i18n="faq.a3">Усі права на інтелектуальну власність належать вам. Домен реєструється на вас, боти підключаються до вашого акаунта, а вихідний код повністю передається вам.</span>
+            </p>
+          </details>
+
+          <details class="group bg-gray-900/60 border border-white/10 rounded-xl p-5 cursor-pointer">
+            <summary class="font-semibold text-white flex justify-between items-center select-none text-base">
+              <span data-i18n="faq.q4">Як влаштована оплата за проєкт?</span>
+              <span class="text-cyan-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+              <span data-i18n="faq.a4">Ми працюємо за прозорою моделлю 50/50: 50% авансом перед початком робіт, решта 50% після фінального тестування та затвердження.</span>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT / LEAD CAPTURE -->
+    <section id="contact" class="py-20 border-t border-white/10 bg-[#0E1526]/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-6 space-y-6">
+            <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest" data-i18n="contact.kicker">Звʼяжіться з нами</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+              <span data-i18n="contact.title">Готові масштабувати свій бізнес разом з Buildora?</span>
+            </h2>
+            <p class="text-gray-400 text-base leading-relaxed" data-i18n="contact.description">Напишіть нам про вашу ідею чи проєкт. Ми зв’яжемося з вами протягом 60 хвилин із точними термінами та готовою пропозицією.</p>
+
+            <div class="space-y-3 pt-2">
+              <a href="https://t.me/buildora_support" target="_blank" class="flex items-center gap-3 text-sm text-gray-300 hover:text-cyan-400">
+                <span class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">✈️</span>
+                <span data-i18n="contact.telegram">Прямий Telegram:</span> @buildora_support
+              </a>
+              <a href="mailto:hello@buildora.io" class="flex items-center gap-3 text-sm text-gray-300 hover:text-cyan-400">
+                <span class="w-8 h-8 rounded-lg bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-400">✉️</span>
+                <span data-i18n="contact.email">Пошта:</span> hello@buildora.io
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="bg-gray-900/90 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl">
+              <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase mb-1" data-i18n="contact.nameLabel">Ваше ім’я</label>
+                <input type="text" required data-i18n-placeholder="contact.namePlaceholder" placeholder="Олександр" class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase mb-1" data-i18n="contact.phoneLabel">Telegram або номер телефону</label>
+                <input type="text" required data-i18n-placeholder="contact.phonePlaceholder" placeholder="@username або +380 (99) 000-00-00" class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase mb-1" data-i18n="contact.interest">Що вас цікавить?</label>
+                <select class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+                  <option data-i18n="contact.botOption">Telegram-бот</option>
+                  <option data-i18n="contact.websiteOption">Сайт під ключ</option>
+                  <option data-i18n="contact.bundleOption">Комплекс: Сайт + Telegram-бот</option>
+                  <option data-i18n="contact.customOption">Індивідуальна автоматизація / CRM</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase mb-1" data-i18n="contact.details">Короткий опис проєкту</label>
+                <textarea rows="3" data-i18n-placeholder="contact.projectPlaceholder" placeholder="Опишіть коротко ваше завдання або побажання..." class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 transition-all">
+                <span data-i18n="contact.submit">Надіслати заявку →</span>
+              </button>
+              <div id="contactSuccessMsg" class="hidden text-center text-sm font-semibold text-emerald-400 pt-2">
+                <span data-i18n="contact.successInline">✓ Повідомлення отримано! Наш спеціаліст звʼяжеться з вами найближчим часом.</span>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Mobile CTA Button Bar -->
+  <div class="md:hidden fixed bottom-4 inset-x-4 z-40">
+    <a href="#contact" class="flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold text-sm shadow-2xl shadow-cyan-500/40 border border-white/20 backdrop-blur-md">
+      <span data-i18n="common.mobileOrder">Замовити проєкт</span>
+      <span>&rarr;</span>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10 bg-[#0B0F19] text-gray-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2 font-display text-white font-bold">
+        <span class="text-cyan-400">⚡</span> Buildora Technologies
+      </div>
+      <div data-i18n="common.copyright">© 2026 Buildora. Усі права захищені.</div>
+      <div class="flex gap-6">
+        <a href="/privacy.html" data-i18n="common.privacy" class="hover:text-white transition-colors">Політика конфіденційності</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script for Mobile Drawer & Step Calculator -->
+  <script>
+    // Mobile Drawer Logic
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // 4-Step Interactive Calculator Logic
+    let currentStep = 1;
+    let basePrice = 200;
+    let baseName = 'Telegram-бот';
+    let selectedFeatures = {};
+    let selectedAddons = {};
+
+    function goToStep(step) {
+      // Hide all step contents
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('stepContent' + i).classList.add('hidden');
+        const tab = document.getElementById('stepTab' + i);
+        tab.classList.remove('border-cyan-400', 'text-cyan-400');
+        tab.classList.add('border-transparent', 'text-slate-300');
+        tab.removeAttribute('aria-current');
+      }
+
+      // Show target step
+      document.getElementById('stepContent' + step).classList.remove('hidden');
+      const activeTab = document.getElementById('stepTab' + step);
+      activeTab.classList.remove('border-transparent', 'text-slate-300');
+      activeTab.classList.add('border-cyan-400', 'text-cyan-400');
+      activeTab.setAttribute('aria-current', 'step');
+
+      currentStep = step;
+      if (step === 4) {
+        updateSummary();
+      }
+    }
+
+    function setBaseService(key, price, name, input) {
+      basePrice = price;
+      baseName = name;
+      document.querySelectorAll('.calc-card').forEach((card) => {
+        card.classList.remove('border-cyan-500', 'ring-1', 'ring-cyan-400', 'bg-cyan-950/20');
+        card.classList.add('border-white/10', 'bg-gray-800/40');
+        card.querySelector('.calc-check').classList.add('hidden');
+      });
+      const selectedCard = input.closest('.calc-card');
+      selectedCard.classList.remove('border-white/10', 'bg-gray-800/40');
+      selectedCard.classList.add('border-cyan-500', 'ring-1', 'ring-cyan-400', 'bg-cyan-950/20');
+      selectedCard.querySelector('.calc-check').classList.remove('hidden');
+      document.getElementById('calcBasePreview').textContent = `від $${price}`;
+    }
+
+    function toggleFeature(name, price, isChecked) {
+      if (isChecked) selectedFeatures[name] = price;
+      else delete selectedFeatures[name];
+    }
+
+    function toggleAddon(name, price, isChecked) {
+      if (isChecked) selectedAddons[name] = price;
+      else delete selectedAddons[name];
+    }
+
+    function updateSummary() {
+      let total =basePrice;
+      const listEl = document.getElementById('calcSummaryList');
+      listEl.innerHTML = '';
+
+      // Base
+      const liBase = document.createElement('li');
+      liBase.className = 'flex items-center gap-2';
+      liBase.innerHTML = '<span class="text-cyan-400">✓</span> ' +baseName + ' ($' +basePrice + ')';
+      listEl.appendChild(liBase);
+
+      // Функціонал
+      for (let f in selectedFeatures) {
+        total += selectedFeatures[f];
+        const li = document.createElement('li');
+        li.className = 'flex items-center gap-2';
+        li.innerHTML = '<span class="text-cyan-400">✓</span> ' + f + ' (+$' + selectedFeatures[f] + ')';
+        listEl.appendChild(li);
+      }
+
+      // Addons
+      for (let a in selectedAddons) {
+        total += selectedAddons[a];
+        const li = document.createElement('li');
+        li.className = 'flex items-center gap-2';
+        li.innerHTML = '<span class="text-violet-400">✓</span> ' + a + ' (+$' + selectedAddons[a] + ')';
+        listEl.appendChild(li);
+      }
+
+      document.getElementById('calcFinalPrice').textContent = '$' + total;
+    }
+
+    function selectBotType(name, price) {
+     baseName = name;
+     basePrice = price;
+      document.getElementById('calcBasePreview').textContent = `від $${price}`;
+      const calcEl = document.getElementById('calculator');
+      calcEl.scrollIntoView({ behavior: 'smooth' });
+      goToStep(2);
+    }
+
+    function handleCalcSubmit(e) {
+      e.preventDefault();
+      const contactVal = document.getElementById('calcContact').value.trim();
+      const nameVal = document.getElementById('calcName').value.trim();
+      const messages = window.BUILDORA_I18N[document.documentElement.lang === 'en' ? 'en' : 'uk'];
+      document.getElementById('calcSuccessMsg').classList.remove('hidden');
+      const message = messages['calculator.successMessage']
+        .replace('{name}', nameVal)
+        .replace('{contact}', contactVal);
+      showToast(messages['calculator.successTitle'], message);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const messages = window.BUILDORA_I18N[document.documentElement.lang === 'en' ? 'en' : 'uk'];
+      document.getElementById('contactSuccessMsg').classList.remove('hidden');
+      showToast(messages['contact.successTitle'], messages['contact.successMessage']);
+    }
+  </script>
+
+
+<!-- SERVICE DETAIL MODAL -->
+<div id="serviceDetailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="bg-gray-900 border border-white/10 rounded-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto relative shadow-2xl space-y-6">
+    <div class="flex items-start justify-between border-b border-white/10 pb-4">
+      <div>
+        <span id="smTag" data-i18n="service.defaultCategory" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 uppercase tracking-wider">Послуга</span>
+        <h3 id="smTitle" data-i18n="service.defaultTitle" class="font-display font-bold text-2xl text-white mt-2">Назва послуги</h3>
+      </div>
+      <button onclick="closeServiceModal()" class="text-gray-400 hover:text-white text-2xl font-bold p-1">&times;</button>
+    </div>
+
+    <p id="smDesc" class="text-gray-300 text-sm leading-relaxed"></p>
+
+    <div class="bg-gray-800/60 border border-white/5 rounded-xl p-4 flex items-center justify-between">
+      <div>
+        <div class="text-xs text-gray-400" data-i18n="service.priceLabel">Фіксована або орієнтовна вартість:</div>
+        <div id="smPrice" class="font-display font-bold text-2xl text-cyan-400 mt-0.5">$95</div>
+        <div class="text-xs text-gray-500" data-i18n="common.currencyNote">Усі ціни вказані в доларах США (USD).</div>
+      </div>
+      <a href="#contact" onclick="closeServiceModal()" data-i18n="service.order" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-xs shadow-md hover:opacity-95">
+        Замовити послугу →
+      </a>
+    </div>
+
+    <div>
+      <h4 class="font-bold text-white text-sm mb-3" data-i18n="service.includes">Що входить у вартість:</h4>
+      <ul class="text-xs text-gray-300 space-y-2">
+        <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="service.scope.design">Індивідуальний дизайн і технічна розробка</span></li>
+        <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="service.scope.responsive">Адаптація для смартфонів, планшетів і комп’ютерів</span></li>
+        <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="service.scope.support">Цілодобовий моніторинг і 30 днів гарантійної підтримки</span></li>
+        <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="service.scope.integrations">Інтеграція з платіжними системами, CRM і чатами</span></li>
+      </ul>
+    </div>
+
+    <div class="border-t border-white/10 pt-4 flex justify-between items-center text-xs text-gray-400">
+      <span><span data-i18n="service.turnaround">Термін виконання:</span> <strong data-i18n="service.duration">3–7 робочих днів</strong></span>
+      <button onclick="closeServiceModal()" data-i18n="service.close" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300">Закрити</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+function openServiceModal(id) {
+  const language = document.documentElement.lang === 'en' ? 'en' : 'uk';
+  const serviceCatalogData = window.BUILDORA_I18N[language]['service.catalog'];
+  const item = serviceCatalogData[id] || serviceCatalogData[0];
+  document.getElementById('smTitle').textContent = item.n;
+  document.getElementById('smDesc').textContent = item.d;
+  document.getElementById('smPrice').textContent = item.p;
+  document.getElementById('smTag').textContent = item.cat;
+  document.getElementById('serviceDetailModal').classList.remove('hidden');
+}
+
+function closeServiceModal() {
+  document.getElementById('serviceDetailModal').classList.add('hidden');
+}
+</script>
+
+
+<!-- PREMIUM NOTIFICATION TOAST -->
+<div id="appToast" class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 pointer-events-none max-w-md w-full px-4">
+  <div class="bg-gray-900/95 border border-cyan-500/40 rounded-2xl p-4 shadow-2xl backdrop-blur-xl flex items-start gap-3 pointer-events-auto">
+    <div id="toastIcon" class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg flex-shrink-0">
+      ✓
+    </div>
+    <div class="flex-1 pt-0.5">
+      <div id="toastTitle" data-i18n="common.toastTitle" class="text-sm font-bold text-white font-display">Готово</div>
+      <div id="toastMsg" data-i18n="common.toastBody" class="text-xs text-gray-300 mt-0.5 leading-relaxed">Тут з’явиться сповіщення.</div>
+    </div>
+    <button onclick="hideToast()" class="text-gray-400 hover:text-white text-lg font-bold p-1 leading-none">&times;</button>
+  </div>
+</div>
+
+<script>
+let toastTimer = null;
+function showToast(title, message, isSuccess = true) {
+  const toast = document.getElementById("appToast");
+  if (!toast) {
+    alert(title + "\n" + message);
+    return;
+  }
+  document.getElementById("toastTitle").textContent = title;
+  document.getElementById("toastMsg").textContent = message;
+  const icon = document.getElementById("toastIcon");
+  if (isSuccess) {
+    icon.className = "w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-lg flex-shrink-0";
+    icon.innerHTML = "✓";
+  } else {
+    icon.className = "w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/40 flex items-center justify-center text-violet-400 text-lg flex-shrink-0";
+    icon.innerHTML = "ℹ";
+  }
+  toast.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
+  toast.classList.add("translate-y-0", "opacity-100");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    hideToast();
+  }, 6000);
+}
+function hideToast() {
+  const toast = document.getElementById("appToast");
+  if (toast) {
+    toast.classList.remove("translate-y-0", "opacity-100");
+    toast.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
+  }
+}
+</script>
+
+<script>
+(() => {
+  const layers = Array.from(document.querySelectorAll("[data-parallax-speed]"));
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!layers.length) return;
+
+  let frameRequested = false;
+  const updateParallax = () => {
+    frameRequested = false;
+    if (motionPreference.matches) {
+      layers.forEach((layer) => layer.style.removeProperty("transform"));
+      return;
+    }
+
+    const viewportCenter = window.innerHeight / 2;
+    layers.forEach((layer) => {
+      const { top, height } = layer.getBoundingClientRect();
+      const distanceFromCenter = viewportCenter - (top + height / 2);
+      const speed = Number(layer.dataset.parallaxSpeed);
+      const offset = Math.max(-36, Math.min(36, distanceFromCenter * speed));
+      layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+    });
+  };
+  const requestParallaxUpdate = () => {
+    if (frameRequested) return;
+    frameRequested = true;
+    window.requestAnimationFrame(updateParallax);
+  };
+
+  window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
+  window.addEventListener("resize", requestParallaxUpdate);
+  if (motionPreference.addEventListener) {
+    motionPreference.addEventListener("change", requestParallaxUpdate);
+  } else {
+    motionPreference.addListener(requestParallaxUpdate);
+  }
+  requestParallaxUpdate();
+})();
+</script>
+
+</body>
+</html>
