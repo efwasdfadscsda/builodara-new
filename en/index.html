@@ -37,11 +37,47 @@
   <script src="/i18n.js" defer></script>
   
   <style>
+    html {
+      scroll-snap-type: y proximity;
+      scroll-padding-top: 5rem;
+    }
+    section[id] {
+      scroll-snap-align: start;
+      scroll-margin-top: 5rem;
+    }
     body {
       background-color: #0B0F19;
       color: #F3F4F6;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+    }
+    @supports (animation-timeline: view()) {
+      #cases a[href^="/case-"] {
+        animation: case-card-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+      @keyframes case-card-reveal {
+        from {
+          opacity: 0.55;
+          translate: 0 28px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+      }
+      #cases a[href^="/case-"] {
+        animation: none;
+        translate: none;
+        opacity: 1;
+      }
     }
     .glow-cyan {
       box-shadow: 0 0 35px -8px rgba(6, 182, 212, 0.35);
@@ -1465,9 +1501,11 @@ function hideToast() {
       const top = transformedTop - Number(layer.dataset.parallaxOffsetY || 0);
       const progress = Math.max(0, Math.min(1, (viewportHeight - top) / (viewportHeight + height)));
       const speed = Number(layer.dataset.parallaxSpeed);
-      const offset = (progress - 0.5) * speed * 900;
-      layer.dataset.parallaxOffsetY = offset.toFixed(2);
-      layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+      const progressOffset = progress - 0.5;
+      const offsetY = progressOffset * speed * 1500;
+      const offsetX = progressOffset * speed * -240;
+      layer.dataset.parallaxOffsetY = offsetY.toFixed(2);
+      layer.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0)`;
     });
   };
   const requestParallaxUpdate = () => {
