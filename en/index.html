@@ -1459,16 +1459,21 @@ function hideToast() {
   const updateParallax = () => {
     frameRequested = false;
     if (motionPreference.matches) {
-      layers.forEach((layer) => layer.style.removeProperty("transform"));
+      layers.forEach((layer) => {
+        layer.style.removeProperty("transform");
+        delete layer.dataset.parallaxOffsetY;
+      });
       return;
     }
 
-    const viewportCenter = window.innerHeight / 2;
+    const viewportHeight = window.innerHeight;
     layers.forEach((layer) => {
-      const { top, height } = layer.getBoundingClientRect();
-      const distanceFromCenter = viewportCenter - (top + height / 2);
+      const { top: transformedTop, height } = layer.getBoundingClientRect();
+      const top = transformedTop - Number(layer.dataset.parallaxOffsetY || 0);
+      const progress = Math.max(0, Math.min(1, (viewportHeight - top) / (viewportHeight + height)));
       const speed = Number(layer.dataset.parallaxSpeed);
-      const offset = Math.max(-96, Math.min(96, distanceFromCenter * speed));
+      const offset = (progress - 0.5) * speed * 560;
+      layer.dataset.parallaxOffsetY = offset.toFixed(2);
       layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
     });
   };
