@@ -51,20 +51,114 @@
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      content: "";
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    body > header {
+      transition: background-color 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease;
+    }
+    body > header.is-scrolled {
+      background-color: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(24px) saturate(1.35);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+    }
+    @keyframes edge-bounce-top {
+      35% { transform: translateY(7px); }
+      68% { transform: translateY(-2px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes edge-bounce-bottom {
+      35% { transform: translateY(-7px); }
+      68% { transform: translateY(2px); }
+      100% { transform: translateY(0); }
+    }
+    #top.edge-bounce-top {
+      animation: edge-bounce-top 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    #top.edge-bounce-bottom {
+      animation: edge-bounce-bottom 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @property --beam-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+    #cases > .max-w-7xl > .grid > a[href^="/case-"] {
+      position: relative;
+      isolation: isolate;
+      transform-style: preserve-3d;
+      transition: transform 140ms ease-out, opacity 450ms ease, filter 140ms ease;
+      rotate: var(--scroll-skew, 0deg);
+      filter: blur(var(--scroll-blur, 0px));
+    }
+    #cases > .max-w-7xl > .grid > a[href^="/case-"]::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      padding: 1px;
+      border-radius: inherit;
+      background: conic-gradient(from var(--beam-angle, 0deg), transparent 0deg, rgba(6, 182, 212, 0.9) 42deg, transparent 90deg);
+      content: "";
+      opacity: 0;
+      pointer-events: none;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+      transition: opacity 220ms ease;
+    }
+    #cases > .max-w-7xl > .grid > a[href^="/case-"]:hover::before,
+    #cases > .max-w-7xl > .grid > a[href^="/case-"]:focus-visible::before {
+      opacity: 1;
+      animation: border-beam 2.4s linear infinite;
+    }
+    @keyframes border-beam {
+      to { --beam-angle: 360deg; }
+    }
+    #cases > .max-w-7xl > .grid > a[href^="/case-"][data-reveal-direction="down"]:not(.is-revealed) {
+      translate: 0 20px;
+    }
+    #cases > .max-w-7xl > .grid > a[href^="/case-"][data-reveal-direction="up"]:not(.is-revealed) {
+      translate: 0 -20px;
+    }
+    #cases > .max-w-7xl > .grid > a[href^="/case-"].scroll-reveal:not(.is-revealed) {
+      opacity: 0.72;
+    }
+    .case-scroll-art {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .case-scroll-path {
+      opacity: 0.18;
+    }
+    #caseFrameCanvas {
+      opacity: 0.12;
+    }
     @supports (animation-timeline: view()) {
-      #cases a[href^="/case-"] {
+      #cases > .max-w-7xl > .grid > a[href^="/case-"] {
         animation: case-card-reveal linear both;
         animation-timeline: view();
         animation-range: entry 0% entry 35%;
       }
+      #cases > .max-w-7xl > .grid > a[href^="/case-"].scroll-reveal:not(.is-revealed) {
+        opacity: 1;
+      }
       @keyframes case-card-reveal {
         from {
           opacity: 0.55;
-          translate: 0 28px;
         }
         to {
           opacity: 1;
-          translate: 0 0;
         }
       }
     }
@@ -73,10 +167,25 @@
         scroll-snap-type: none;
         scroll-behavior: auto;
       }
-      #cases a[href^="/case-"] {
+      #cases > .max-w-7xl > .grid > a[href^="/case-"] {
         animation: none;
         translate: none;
         opacity: 1;
+        rotate: none;
+        filter: none;
+        transition: none;
+      }
+      body::after,
+      #cases > .max-w-7xl > .grid > a[href^="/case-"]::before,
+      .case-scroll-art {
+        display: none;
+      }
+      body > header {
+        transition: none;
+      }
+      #top.edge-bounce-top,
+      #top.edge-bounce-bottom {
+        animation: none;
       }
     }
     .glow-cyan {
@@ -892,6 +1001,10 @@
 
     <!-- 4. CASE STUDIES / PROOF -->
     <section id="cases" class="relative isolate overflow-hidden py-20 border-t border-white/10">
+      <svg class="case-scroll-art case-scroll-path" viewBox="0 0 1000 1400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-30 80 C260 130 450 210 700 180 S1050 300 800 460 180 510 130 720 470 940 760 930 1030 1130 700 1260 180 1280 40 1400" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-dasharray="1" pathLength="1" />
+      </svg>
+      <canvas id="caseFrameCanvas" class="case-scroll-art" aria-hidden="true"></canvas>
       <div aria-hidden="true" data-parallax-speed="-0.18" class="pointer-events-none absolute -top-24 -right-24 z-0 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
       <div aria-hidden="true" data-parallax-speed="0.15" class="pointer-events-none absolute bottom-8 -left-32 z-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1481,10 +1594,185 @@ function hideToast() {
 <script>
 (() => {
   const layers = Array.from(document.querySelectorAll("[data-parallax-speed]"));
+  const caseSection = document.getElementById("cases");
+  const caseCards = Array.from(document.querySelectorAll('#cases > .max-w-7xl > .grid > a[href^="/case-"]'));
+  const casePath = document.querySelector(".case-scroll-path path");
+  const caseCanvas = document.getElementById("caseFrameCanvas");
+  const header = document.querySelector("body > header");
+  const pageMain = document.getElementById("top");
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!layers.length) return;
+  if (!layers.length && !caseCards.length) return;
 
   let frameRequested = false;
+  let velocityFrameRequested = false;
+  let wheelFrameRequested = false;
+  let wheelVelocity = 0;
+  let edgeBounceTimer = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let lastScrollY = window.scrollY;
+  let lastScrollTime = performance.now();
+  let scrollVelocity = 0;
+  let lastObservedScrollY = window.scrollY;
+  let canvasContext = caseCanvas ? caseCanvas.getContext("2d") : null;
+  let canvasScaleX = 1;
+  let canvasScaleY = 1;
+  let lastCanvasFrame = -1;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const triggerEdgeBounce = (direction) => {
+    if (!pageMain || motionPreference.matches) return;
+    pageMain.classList.remove("edge-bounce-top", "edge-bounce-bottom");
+    void pageMain.offsetWidth;
+    pageMain.classList.add(direction < 0 ? "edge-bounce-top" : "edge-bounce-bottom");
+    window.clearTimeout(edgeBounceTimer);
+    edgeBounceTimer = window.setTimeout(() => {
+      pageMain.classList.remove("edge-bounce-top", "edge-bounce-bottom");
+    }, 380);
+  };
+
+  const advanceWheelMomentum = () => {
+    wheelFrameRequested = false;
+    if (motionPreference.matches) {
+      wheelVelocity = 0;
+      return;
+    }
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if ((window.scrollY <= 0 && wheelVelocity < 0) || (window.scrollY >= maxScroll - 1 && wheelVelocity > 0)) {
+      triggerEdgeBounce(wheelVelocity);
+      wheelVelocity = 0;
+      return;
+    }
+    window.scrollBy(0, wheelVelocity);
+    wheelVelocity *= 0.84;
+    if (Math.abs(wheelVelocity) > 0.6) {
+      wheelFrameRequested = true;
+      window.requestAnimationFrame(advanceWheelMomentum);
+    } else {
+      wheelVelocity = 0;
+    }
+  };
+
+  caseCards.forEach((card) => {
+    card.classList.add("scroll-reveal");
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || motionPreference.matches) return;
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-2px)`;
+    }, { passive: true });
+    window.addEventListener("wheel", (event) => {
+      if (motionPreference.matches || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (Math.abs(event.deltaY) < 45 && event.deltaMode === 0) return;
+      if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable='true']")) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      event.preventDefault();
+      wheelVelocity = clamp(wheelVelocity + event.deltaY * unit * 0.15, -42, 42);
+      if (!wheelFrameRequested) {
+        wheelFrameRequested = true;
+        window.requestAnimationFrame(advanceWheelMomentum);
+      }
+    }, { passive: false });
+    card.addEventListener("pointerleave", () => card.style.removeProperty("transform"));
+  });
+
+  if (caseCards.length && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      const direction = window.scrollY >= lastObservedScrollY ? "down" : "up";
+      lastObservedScrollY = window.scrollY;
+      entries.forEach((entry) => {
+        entry.target.dataset.revealDirection = direction;
+        entry.target.classList.toggle("is-revealed", entry.isIntersecting || motionPreference.matches);
+      });
+    }, { threshold: 0.08 });
+    caseCards.forEach((card) => revealObserver.observe(card));
+  } else {
+    caseCards.forEach((card) => card.classList.add("is-revealed"));
+  }
+
+  if (header && "IntersectionObserver" in window) {
+    const hero = document.querySelector("#top > section");
+    if (hero) {
+      const headerObserver = new IntersectionObserver(([entry]) => {
+        header.classList.toggle("is-scrolled", !entry.isIntersecting);
+      }, { rootMargin: "-80px 0px 0px 0px", threshold: 0 });
+      headerObserver.observe(hero);
+    }
+  }
+
+  const resizeCanvas = () => {
+    if (!caseCanvas || !caseSection || !canvasContext) return;
+    const width = caseSection.clientWidth;
+    const height = caseSection.clientHeight;
+    const scale = Math.min(window.devicePixelRatio || 1, 1, 1200 / width, 1800 / height);
+    caseCanvas.width = Math.max(1, Math.round(width * scale));
+    caseCanvas.height = Math.max(1, Math.round(height * scale));
+    canvasScaleX = caseCanvas.width / width;
+    canvasScaleY = caseCanvas.height / height;
+    lastCanvasFrame = -1;
+  };
+
+  const drawScrollArtwork = () => {
+    if (!caseSection) return;
+    const bounds = caseSection.getBoundingClientRect();
+    const progress = clamp((window.innerHeight - bounds.top) / (window.innerHeight + bounds.height), 0, 1);
+    if (casePath) casePath.style.strokeDashoffset = String(1 - progress);
+    if (!canvasContext || !caseCanvas) return;
+    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+
+    const width = caseSection.clientWidth;
+    const height = caseSection.clientHeight;
+    const frame = Math.min(27, Math.floor(progress * 28));
+    if (frame === lastCanvasFrame) return;
+    lastCanvasFrame = frame;
+    canvasContext.setTransform(canvasScaleX, 0, 0, canvasScaleY, 0, 0);
+    canvasContext.clearRect(0, 0, width, height);
+    const points = Array.from({ length: 28 }, (_, index) => {
+      const t = index / 27;
+      return {
+        x: width * (0.08 + 0.84 * (0.5 + 0.5 * Math.sin(t * Math.PI * 3.2))),
+        y: height * (0.06 + t * 0.88)
+      };
+    });
+
+    canvasContext.lineWidth = 1;
+    canvasContext.strokeStyle = "rgba(34, 211, 238, 0.26)";
+    canvasContext.beginPath();
+    for (let index = 0; index <= frame; index += 1) {
+      const point = points[index];
+      if (index === 0) canvasContext.moveTo(point.x, point.y);
+      else canvasContext.lineTo(point.x, point.y);
+    }
+    canvasContext.stroke();
+
+    points.slice(0, frame + 1).forEach((point, index) => {
+      canvasContext.beginPath();
+      canvasContext.fillStyle = index === frame ? "rgba(139, 92, 246, 0.8)" : "rgba(34, 211, 238, 0.36)";
+      canvasContext.arc(point.x, point.y, index === frame ? 3.5 : 1.8, 0, Math.PI * 2);
+      canvasContext.fill();
+    });
+  };
+
+  const applyVelocityEffects = () => {
+    velocityFrameRequested = false;
+    const skew = clamp(scrollVelocity * 0.32, -0.9, 0.9);
+    const blur = Math.min(Math.abs(scrollVelocity) * 0.28, 0.8);
+    caseCards.forEach((card) => {
+      card.style.setProperty("--scroll-skew", `${skew.toFixed(2)}deg`);
+      card.style.setProperty("--scroll-blur", `${blur.toFixed(2)}px`);
+    });
+    scrollVelocity *= 0.78;
+    if (Math.abs(scrollVelocity) > 0.02) {
+      velocityFrameRequested = true;
+      window.requestAnimationFrame(applyVelocityEffects);
+    } else {
+      caseCards.forEach((card) => {
+        card.style.removeProperty("--scroll-skew");
+        card.style.removeProperty("--scroll-blur");
+      });
+    }
+  };
+
   const updateParallax = () => {
     frameRequested = false;
     if (motionPreference.matches) {
@@ -1492,6 +1780,19 @@ function hideToast() {
         layer.style.removeProperty("transform");
         delete layer.dataset.parallaxOffsetY;
       });
+      pointerX = 0;
+      pointerY = 0;
+      wheelVelocity = 0;
+      if (pageMain) pageMain.classList.remove("edge-bounce-top", "edge-bounce-bottom");
+      caseCards.forEach((card) => {
+        card.style.removeProperty("--scroll-skew");
+        card.style.removeProperty("--scroll-blur");
+        card.style.removeProperty("transform");
+        card.classList.add("is-revealed");
+      });
+      if (casePath) casePath.style.strokeDashoffset = "0";
+      if (canvasContext && caseCanvas) canvasContext.clearRect(0, 0, caseCanvas.width, caseCanvas.height);
+      lastCanvasFrame = -1;
       return;
     }
 
@@ -1502,11 +1803,13 @@ function hideToast() {
       const progress = Math.max(0, Math.min(1, (viewportHeight - top) / (viewportHeight + height)));
       const speed = Number(layer.dataset.parallaxSpeed);
       const progressOffset = progress - 0.5;
-      const offsetY = progressOffset * speed * 1500;
-      const offsetX = progressOffset * speed * -240;
+      const scrollOffsetY = progressOffset * speed * 2200;
+      const offsetY = scrollOffsetY - pointerY * speed * 140;
+      const offsetX = progressOffset * speed * -440 + pointerX * speed * 200;
       layer.dataset.parallaxOffsetY = offsetY.toFixed(2);
       layer.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0)`;
     });
+    drawScrollArtwork();
   };
   const requestParallaxUpdate = () => {
     if (frameRequested) return;
@@ -1514,13 +1817,35 @@ function hideToast() {
     window.requestAnimationFrame(updateParallax);
   };
 
-  window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
-  window.addEventListener("resize", requestParallaxUpdate);
+  window.addEventListener("scroll", () => {
+    const now = performance.now();
+    const currentScrollY = window.scrollY;
+    const elapsed = Math.max(16, now - lastScrollTime);
+    scrollVelocity = clamp((currentScrollY - lastScrollY) / elapsed, -2.8, 2.8);
+    lastScrollY = currentScrollY;
+    lastScrollTime = now;
+    if (!velocityFrameRequested && !motionPreference.matches) {
+      velocityFrameRequested = true;
+      window.requestAnimationFrame(applyVelocityEffects);
+    }
+    requestParallaxUpdate();
+  }, { passive: true });
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || motionPreference.matches) return;
+    pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
+    pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+    requestParallaxUpdate();
+  }, { passive: true });
+  window.addEventListener("resize", () => {
+    resizeCanvas();
+    requestParallaxUpdate();
+  });
   if (motionPreference.addEventListener) {
     motionPreference.addEventListener("change", requestParallaxUpdate);
   } else {
     motionPreference.addListener(requestParallaxUpdate);
   }
+  resizeCanvas();
   requestParallaxUpdate();
 })();
 </script>
