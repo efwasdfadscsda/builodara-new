@@ -604,20 +604,20 @@ textarea.input-control {
 <!-- Header -->
 <header>
   <a href="#" class="brand">
-    <div class="brand-orb">🎬</div>
+
     <div>AUTONOMOUS <span>AI VIDEO ENGINE</span></div>
   </a>
 
   <div class="modes-bar">
-    <button id="btnModeA" class="mode-btn active" onclick="switchMode('A')">⚡ Mode A: Topic</button>
-    <button id="btnModeB" class="mode-btn" onclick="switchMode('B')">📄 Mode B: Sources</button>
-    <button id="btnModeC" class="mode-btn" onclick="switchMode('C')">🎯 Mode C: Directed</button>
-    <button id="btnModeD" class="mode-btn" onclick="switchMode('D')">📡 Mode D: Discovery</button>
+    <button id="btnModeA" class="mode-btn active" onclick="switchMode('A')">Mode A: Topic</button>
+    <button id="btnModeB" class="mode-btn" onclick="switchMode('B')">Mode B: Sources</button>
+    <button id="btnModeC" class="mode-btn" onclick="switchMode('C')">Mode C: Directed</button>
+    <button id="btnModeD" class="mode-btn" onclick="switchMode('D')">Mode D: Discovery</button>
   </div>
 
   <div class="system-status">
     <button onclick="openApiModal()" style="background:rgba(0, 240, 255, 0.1);border:1px solid var(--cyan);color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:6px 12px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s;">
-      🔑 API KEYS & INTEGRATIONS
+      API KEYS & INTEGRATIONS
     </button>
     <div class="badge-status">
       <div class="dot-live"></div>
@@ -632,7 +632,7 @@ textarea.input-control {
   <div style="background:var(--panel);border:1px solid var(--cyan);border-radius:16px;max-width:620px;width:100%;padding:28px;box-shadow:0 0 40px rgba(0,240,255,0.2);display:flex;flex-direction:column;gap:18px;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;">
       <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--cyan);display:flex;align-items:center;gap:8px;">
-        🔑 Provider API Configuration & Keys
+        Provider API Configuration & Keys
       </div>
       <button onclick="closeApiModal()" style="background:none;border:none;color:var(--mut-light);font-size:20px;cursor:pointer;">✕</button>
     </div>
@@ -667,7 +667,7 @@ textarea.input-control {
 
     <div style="display:flex;gap:10px;margin-top:8px;">
       <button onclick="saveApiKeys()" class="btn-produce" style="flex:1;background:linear-gradient(135deg, var(--green), #059669);">
-        💾 SAVE & VERIFY KEYS
+        SAVE & VERIFY KEYS
       </button>
       <button onclick="closeApiModal()" class="btn-mini" style="padding:0 20px;">
         Cancel
@@ -684,7 +684,7 @@ textarea.input-control {
     
     <!-- Test Cases Suite -->
     <div class="panel-header">
-      <div class="panel-title">🧪 Mandatory Test Cases</div>
+      <div class="panel-title">Mandatory Test Cases</div>
       <span style="font-size:10px;color:var(--cyan);font-family:'JetBrains Mono';">PRESETS</span>
     </div>
     <div class="test-cases-grid">
@@ -699,7 +699,7 @@ textarea.input-control {
     <!-- Mode A Form -->
     <div id="formModeA" class="input-group" style="margin-top:10px;">
       <div class="panel-header">
-        <div class="panel-title">⚡ Mode A: Topic Input</div>
+        <div class="panel-title">Mode A: Topic Input</div>
         <span style="font-size:10px;color:var(--cyan);font-family:'JetBrains Mono';">AUTONOMOUS</span>
       </div>
       <label>Topic / Instruction</label>
@@ -736,14 +736,14 @@ textarea.input-control {
       </div>
 
       <button id="btnProduceA" class="btn-produce" onclick="launchProduction()">
-        🚀 LAUNCH PRODUCTION PIPELINE
+        LAUNCH PRODUCTION PIPELINE
       </button>
     </div>
 
     <!-- Mode B Form -->
     <div id="formModeB" class="input-group" style="display:none;margin-top:10px;">
       <div class="panel-header">
-        <div class="panel-title">📄 Mode B: Source Ingestion</div>
+        <div class="panel-title">Mode B: Source Ingestion</div>
         <span style="font-size:10px;color:var(--orange);font-family:'JetBrains Mono';">EXTRACT & VERIFY</span>
       </div>
       <label>Source URLs (Webpages, Research Papers, YouTube)</label>
@@ -753,28 +753,28 @@ textarea.input-control {
       <textarea id="sourceText" class="input-control" placeholder="Paste article text, raw transcript or statistics CSV..."></textarea>
       
       <button class="btn-produce" style="background:linear-gradient(135deg, var(--cyan), #0088cc);" onclick="launchModeB()">
-        🔍 INGEST, VERIFY & PRODUCE
+        INGEST, VERIFY & PRODUCE
       </button>
     </div>
 
     <!-- Mode C Form -->
     <div id="formModeC" class="input-group" style="display:none;margin-top:10px;">
       <div class="panel-header">
-        <div class="panel-title">🎯 Mode C: Directed Script</div>
+        <div class="panel-title">Mode C: Directed Script</div>
         <span style="font-size:10px;color:var(--purple);font-family:'JetBrains Mono';">EXACT CONSTRAINTS</span>
       </div>
       <label>User Storyboard Script</label>
       <textarea id="directedScript" class="input-control" placeholder="Scene 1: [Hook] Driver entering simulator cockpit.&#10;Scene 2: [Data] Telemetry screen showing lap time delta."></textarea>
       
       <button class="btn-produce" style="background:linear-gradient(135deg, var(--purple), #7e22ce);" onclick="launchModeC()">
-        🎬 ASSEMBLE DIRECTED STORYBOARD
+        ASSEMBLE DIRECTED STORYBOARD
       </button>
     </div>
 
     <!-- Mode D Discovery Radar Panel -->
     <div id="formModeD" class="input-group" style="display:none;margin-top:10px;">
       <div class="panel-header">
-        <div class="panel-title">📡 Mode D: Discovery Radar</div>
+        <div class="panel-title">Mode D: Discovery Radar</div>
         <span style="font-size:10px;color:var(--green);font-family:'JetBrains Mono';">TOP RANKED TRENDS</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
@@ -807,7 +807,7 @@ textarea.input-control {
         </div>
       </div>
       <button class="btn-produce" style="background:linear-gradient(135deg, var(--green), #059669);margin-top:6px;" onclick="selectTrend('Formula 1 Digital Simulators Investment')">
-        📡 SELECT TOP TREND & PRODUCE
+        SELECT TOP TREND & PRODUCE
       </button>
     </div>
   </div>
@@ -850,7 +850,7 @@ textarea.input-control {
     <!-- Storyboard Scenes Panel -->
     <div class="panel">
       <div class="panel-header">
-        <div class="panel-title">🎬 Semantic Storyboard & Media Match</div>
+        <div class="panel-title">Semantic Storyboard & Media Match</div>
         <button class="btn-mini" style="background:var(--cyan);color:#000;font-weight:700;" onclick="addNewScene()">+ Add Scene</button>
       </div>
 
@@ -866,7 +866,7 @@ textarea.input-control {
     <div class="player-container">
       <div class="video-viewport" id="videoViewport">
         <div class="scene-bg-art" id="sceneBgArt" style="background-image: linear-gradient(135deg, #0f172a, #0284c7);"></div>
-        <div style="font-size:32px;z-index:5;">⚡</div>
+
         
         <div class="video-overlay-text" id="subtitleOverlay">
           F1 Teams Spend <span class="highlight-word">Millions on Simulators</span>
@@ -885,7 +885,7 @@ textarea.input-control {
     <!-- QA Audit & Package Delivery -->
     <div class="qa-card">
       <div class="panel-header">
-        <div class="panel-title">🛡️ QA Audit & Metadata Package</div>
+        <div class="panel-title">QA Audit & Metadata Package</div>
         <span class="qa-val">PASSED 100%</span>
       </div>
 
@@ -907,10 +907,10 @@ textarea.input-control {
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
           <span style="color:var(--mut-light);">Production Cost: <strong style="color:var(--cyan);">$0.42</strong></span>
-          <button class="btn-mini" style="background:rgba(0, 240, 255, 0.1);border:1px solid var(--cyan);color:var(--cyan);font-weight:600;" onclick="openApiModal()">🔑 API Keys Setup</button>
+          <button class="btn-mini" style="background:rgba(0, 240, 255, 0.1);border:1px solid var(--cyan);color:var(--cyan);font-weight:600;" onclick="openApiModal()">API Keys Setup</button>
         </div>
         <button class="btn-produce" style="width:100%;margin-top:0;padding:12px;" onclick="downloadMaster()">
-          📥 DOWNLOAD MASTER RENDER (1080p 60fps)
+          DOWNLOAD MASTER RENDER (1080p 60fps)
         </button>
       </div>
     </div>
@@ -1033,27 +1033,27 @@ function log(msg) {
 function launchProduction() {
   if (isProcessing) return;
   const topic = document.getElementById('topicInputA').value || 'Formula 1 Digital Simulators Investment';
-  log('🚀 Launching Production Pipeline for: ' + topic);
+  log(' Launching Production Pipeline for:' + topic);
   animatePipeline();
 }
 
 function launchModeB() {
   if (isProcessing) return;
   const url = document.getElementById('sourceUrl').value || 'Source Document';
-  log('🔍 Ingesting & Verifying facts from: ' + url);
+  log(' Ingesting & Verifying facts from:' + url);
   animatePipeline();
 }
 
 function launchModeC() {
   if (isProcessing) return;
-  log('🎬 Assembling Directed Storyboard constraints...');
+  log(' Assembling Directed Storyboard constraints...');
   animatePipeline();
 }
 
 function animatePipeline() {
   isProcessing = true;
   const btn = document.getElementById('btnProduceA');
-  if (btn) btn.textContent = '⚙️ EXECUTING PIPELINE...';
+  if (btn) btn.textContent =' EXECUTING PIPELINE...';
 
   // Reset Stepper
   for (let i = 1; i <= 6; i++) {
@@ -1082,8 +1082,8 @@ function animatePipeline() {
     } else {
       clearInterval(interval);
       isProcessing = false;
-      if (btn) btn.textContent = '🚀 LAUNCH PRODUCTION PIPELINE';
-      log('🎉 MASTER RENDER COMPLETE! Near-Publish-Ready (1080p 60fps).');
+      if (btn) btn.textContent =' LAUNCH PRODUCTION PIPELINE';
+      log(' MASTER RENDER COMPLETE! Near-Publish-Ready (1080p 60fps).');
       
       // Auto Start Playback
       if (!isPlaying) togglePlay();
@@ -1208,13 +1208,13 @@ function saveApiKeys() {
   }
   
   closeApiModal();
-  log('🔑 API Keys updated: LLM, Voice (ElevenLabs), Media, Render node connected.');
-  alert('✅ Custom API Keys successfully saved into Video Studio pipeline runtime!');
+  log(' API Keys updated: LLM, Voice (ElevenLabs), Media, Render node connected.');
+  alert(' Custom API Keys successfully saved into Video Studio pipeline runtime!');
 }
 
 function downloadMaster() {
-  log('📥 Triggering Download: Master Render (1080p 60fps MP4) + Metadata Package (JSON)');
-  alert(`✅ Master Video Render & Metadata Package successfully generated!\n\n- File: master_render_1080p60.mp4\n- QA Status: Passed 100%\n- Total Cost: $0.42`);
+  log(' Triggering Download: Master Render (1080p 60fps MP4) + Metadata Package (JSON)');
+  alert(` Master Video Render & Metadata Package successfully generated!\n\n- File: master_render_1080p60.mp4\n- QA Status: Passed 100%\n- Total Cost: $0.42`);
 }
 
 // Startup Initialization
@@ -1250,10 +1250,10 @@ window.addEventListener('DOMContentLoaded', () => {
 <!-- FLOATING TRANSLATION / LANGUAGE SWITCHER -->
 <div id="langToggleWidget" class="fixed top-24 right-6 z-50 flex items-center bg-gray-900/90 border border-white/15 rounded-full p-1 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/50">
   <a id="btnLangUA" href="/video_studio" class="px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-md">
-    🇺🇦 UA
+    UA
   </a>
   <a id="btnLangEN" href="/en/video_studio" class="px-3 py-1.5 rounded-full text-xs font-bold transition-all text-gray-400 hover:text-white hover:bg-white/5">
-    🇬🇧 EN
+    EN
   </a>
 </div>
 

@@ -55,9 +55,7 @@
   <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#0B0F19]/80 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="/en" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-violet-600 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-300">
-          ⚡
-        </div>
+
         <span class="font-display font-bold text-2xl tracking-tight text-white">Buildora<span class="text-cyan-400">.</span></span>
       </a>
 
@@ -82,7 +80,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-          <span class="text-5xl">☕</span>
+
           <h1 class="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight leading-[1.15]">
             Zerno Coffee Supply
           </h1>
@@ -105,7 +103,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="bg-gray-900/60 border border-white/10 rounded-2xl p-8 space-y-4">
           <div class="flex items-center gap-2 text-violet-400 font-display font-bold text-lg">
-            <span>⚡</span> The Challenge
+             The Challenge
           </div>
           <p class="text-gray-300 text-sm leading-relaxed">
             The owners of the Zerno coffee shop chain and specialty roastery faced a bottleneck: over 60% of regular B2C clients ordered freshly roasted coffee beans through direct messages in Instagram and Telegram. Managers handled orders in manual spreadsheets, spent up to 2 hours every day writing payment details, and frequently mixed up grind levels or delivery dates.
@@ -114,7 +112,7 @@
 
         <div class="bg-gray-900/60 border border-cyan-500/30 rounded-2xl p-8 space-y-4">
           <div class="flex items-center gap-2 text-cyan-400 font-display font-bold text-lg">
-            <span>🚀</span> Delivered Solution
+             Delivered Solution
           </div>
           <p class="text-gray-300 text-sm leading-relaxed">
             Buildora engineered a blazing-fast e-commerce platform on Next.js paired with automated recurring subscriptions. We integrated direct card checkout via Apple Pay, Google Pay, and Stripe, alongside a warehouse Telegram bot that streams paid orders in real-time and auto-generates shipping labels.
@@ -186,7 +184,7 @@
   <footer class="border-t border-white/10 py-10 bg-[#0B0F19] text-gray-400 text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
       <div class="flex items-center gap-2 font-display text-white font-bold">
-        <span class="text-cyan-400">⚡</span> Buildora Technologies
+         Buildora Technologies
       </div>
       <div>© 2026 Buildora. All rights reserved.</div>
       <div class="flex gap-6">
@@ -198,10 +196,10 @@
 <!-- FLOATING TRANSLATION / LANGUAGE SWITCHER -->
 <div id="langToggleWidget" class="fixed top-24 right-6 z-50 flex items-center bg-gray-900/90 border border-white/15 rounded-full p-1 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/50">
   <a id="btnLangUA" href="/case-0" class="px-3 py-1.5 rounded-full text-xs font-bold transition-all text-gray-400 hover:text-white hover:bg-white/5">
-    🇺🇦 UA
+    UA
   </a>
   <a id="btnLangEN" href="/en/case-0" class="px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-md">
-    🇬🇧 EN
+    EN
   </a>
 </div>
 
@@ -250,7 +248,7 @@ function handleOrderSubmit(e) {
   }
   document.getElementById('orderSuccess').classList.remove('hidden');
   const alertMsg = 'Order submitted! Our team will contact you on ' + contactVal;
-  showToast('Order Submitted! 🚀', 'Thank you, ' + nameVal + '! Our engineer will contact you on ' + contactVal + ' in under 30 minutes.');
+  showToast('Order Submitted!','Thank you,' + nameVal +'! Our engineer will contact you on' + contactVal +' in under 30 minutes.');
   try {
     window.alert(alertMsg);
   } catch (err) {}

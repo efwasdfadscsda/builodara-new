@@ -54,9 +54,7 @@
   <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#0B0F19]/80 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-violet-600 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-300">
-          ⚡
-        </div>
+
         <span class="font-display font-bold text-2xl tracking-tight text-white">Buildora<span class="text-cyan-400">.</span></span>
       </a>
 
@@ -153,17 +151,17 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           
           <div class="bg-gray-900/40 border border-white/10 rounded-xl p-6 text-center space-y-2">
-            <div class="text-2xl mb-1">🎯</div>
+
             <div class="font-semibold text-white text-sm">Independent consultants and freelancers</div>
           </div>
           
           <div class="bg-gray-900/40 border border-white/10 rounded-xl p-6 text-center space-y-2">
-            <div class="text-2xl mb-1">🎯</div>
+
             <div class="font-semibold text-white text-sm">Local service specialists (lawyers, doctors, tutors)</div>
           </div>
           
           <div class="bg-gray-900/40 border border-white/10 rounded-xl p-6 text-center space-y-2">
-            <div class="text-2xl mb-1">🎯</div>
+
             <div class="font-semibold text-white text-sm">Early-stage founders testing a new market hypothesis</div>
           </div>
           
@@ -235,7 +233,7 @@
   <footer class="border-t border-white/10 py-10 bg-[#0B0F19] text-gray-400 text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
       <div class="flex items-center gap-2 font-display text-white font-bold">
-        <span class="text-cyan-400">⚡</span> Buildora Technologies
+         Buildora Technologies
       </div>
       <div>© 2026 Buildora. All rights reserved.</div>
       <div class="flex gap-6">
@@ -289,7 +287,7 @@ function handleOrderSubmit(e) {
   }
   document.getElementById('orderSuccess').classList.remove('hidden');
   const alertMsg = 'Order submitted! Our team will contact you on ' + contactVal;
-  showToast('Order Submitted! 🚀', 'Thank you, ' + nameVal + '! Our engineer will contact you on ' + contactVal + ' in under 30 minutes.');
+  showToast('Order Submitted!','Thank you,' + nameVal +'! Our engineer will contact you on' + contactVal +' in under 30 minutes.');
   try {
     window.alert(alertMsg);
   } catch (err) {}
@@ -299,10 +297,10 @@ function handleOrderSubmit(e) {
 <!-- FLOATING TRANSLATION / LANGUAGE SWITCHER -->
 <div id="langToggleWidget" class="fixed top-24 right-6 z-50 flex items-center bg-gray-900/90 border border-white/15 rounded-full p-1 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/50">
   <a id="btnLangUA" href="/service-0" class="px-3 py-1.5 rounded-full text-xs font-bold transition-all text-gray-400 hover:text-white hover:bg-white/5">
-    🇺🇦 UA
+    UA
   </a>
   <a id="btnLangEN" href="/en/service-0" class="px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-md">
-    🇬🇧 EN
+    EN
   </a>
 </div>
 
