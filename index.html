@@ -102,10 +102,30 @@
       transform-origin: center;
       animation: hero-robot-blink 4.8s steps(1, end) infinite;
     }
+    .hero-robot-head {
+      transform-box: view-box;
+      transform-origin: 143px 160px;
+      animation: hero-robot-head-bob 3.6s ease-in-out infinite;
+    }
+    .hero-robot-body {
+      transform-box: view-box;
+      transform-origin: 142px 170px;
+      animation: hero-robot-body-sway 4.4s ease-in-out infinite;
+    }
     .hero-robot-arm {
       transform-box: view-box;
       transform-origin: 96px 176px;
       animation: hero-robot-point 3.8s ease-in-out infinite;
+    }
+    .hero-robot-wave {
+      transform-box: view-box;
+      transform-origin: 198px 184px;
+      animation: hero-robot-wave 3.2s ease-in-out infinite;
+    }
+    .hero-robot-legs {
+      transform-box: view-box;
+      transform-origin: 142px 255px;
+      animation: hero-robot-step 2.8s ease-in-out infinite;
     }
     .hero-robot-led {
       transform-box: fill-box;
@@ -123,6 +143,22 @@
     @keyframes hero-robot-point {
       0%, 100% { transform: rotate(0); }
       50% { transform: rotate(-3deg); }
+    }
+    @keyframes hero-robot-head-bob {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+    @keyframes hero-robot-body-sway {
+      0%, 100% { transform: rotate(0); }
+      50% { transform: rotate(-1deg); }
+    }
+    @keyframes hero-robot-wave {
+      0%, 100% { transform: rotate(0); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes hero-robot-step {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(2px); }
     }
     @keyframes hero-robot-pulse {
       0%, 100% { opacity: 0.75; transform: scale(0.9); }
@@ -266,7 +302,11 @@
       }
       .hero-robot-art,
       .hero-robot-eye,
+      .hero-robot-head,
+      .hero-robot-body,
       .hero-robot-arm,
+      .hero-robot-wave,
+      .hero-robot-legs,
       .hero-robot-led {
         animation: none;
       }
@@ -404,30 +444,38 @@
                 <path d="M10 123 L21 128" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/>
               </g>
               <path d="M103 182 C72 178 65 193 68 220 L73 260" fill="none" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
-              <path d="M194 181 C222 179 231 196 225 220 L217 252" fill="none" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
-              <path d="M101 171 Q140 153 181 171 L198 255 Q142 274 86 255 Z" fill="url(#robot-shell)" stroke="#475569" stroke-width="4"/>
-              <rect x="114" y="188" width="57" height="38" rx="12" fill="#0b1220" stroke="#475569" stroke-width="3"/>
-              <path d="M125 209h8l6-10 7 16 6-9h7" fill="none" stroke="url(#robot-screen)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle class="hero-robot-led" cx="184" cy="198" r="4" fill="#67e8f9"/>
-              <circle cx="184" cy="214" r="4" fill="#a78bfa"/>
-              <path d="M103 255 L95 279 Q94 287 103 287 H130 Q137 287 137 280 L137 263" fill="#334155" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M151 263 L151 280 Q151 287 159 287 H185 Q194 287 191 278 L183 255" fill="#334155" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M143 55 V35" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
-              <circle class="hero-robot-led" cx="143" cy="26" r="10" fill="#22d3ee" stroke="#a5f3fc" stroke-width="3"/>
-              <rect x="78" y="55" width="130" height="106" rx="34" fill="url(#robot-shell)" stroke="#64748b" stroke-width="4"/>
-              <rect x="91" y="72" width="104" height="67" rx="23" fill="#0b1220" stroke="#334155" stroke-width="3"/>
-              <path d="M67 93 Q54 92 56 108 Q58 122 73 125" fill="#334155" stroke="#64748b" stroke-width="4"/>
-              <path d="M219 93 Q232 92 230 108 Q228 122 213 125" fill="#334155" stroke="#64748b" stroke-width="4"/>
-              <g class="hero-robot-eye">
-                <ellipse cx="120" cy="104" rx="11" ry="13" fill="#67e8f9"/>
-                <circle cx="123" cy="104" r="4" fill="#f8fafc"/>
+              <g class="hero-robot-wave">
+                <path d="M194 181 C222 179 231 196 225 220 L217 252" fill="none" stroke="#64748b" stroke-width="22" stroke-linecap="round"/>
               </g>
-              <g class="hero-robot-eye">
-                <ellipse cx="166" cy="104" rx="11" ry="13" fill="#67e8f9"/>
-                <circle cx="169" cy="104" r="4" fill="#f8fafc"/>
+              <g class="hero-robot-legs">
+                <path d="M103 255 L95 279 Q94 287 103 287 H130 Q137 287 137 280 L137 263" fill="#334155" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M151 263 L151 280 Q151 287 159 287 H185 Q194 287 191 278 L183 255" fill="#334155" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
               </g>
-              <path d="M126 124 Q143 135 160 124" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
-              <path d="M112 149h62" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+              <g class="hero-robot-body">
+                <path d="M101 171 Q140 153 181 171 L198 255 Q142 274 86 255 Z" fill="url(#robot-shell)" stroke="#475569" stroke-width="4"/>
+                <rect x="114" y="188" width="57" height="38" rx="12" fill="#0b1220" stroke="#475569" stroke-width="3"/>
+                <path d="M125 209h8l6-10 7 16 6-9h7" fill="none" stroke="url(#robot-screen)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="hero-robot-led" cx="184" cy="198" r="4" fill="#67e8f9"/>
+                <circle cx="184" cy="214" r="4" fill="#a78bfa"/>
+              </g>
+              <g class="hero-robot-head">
+                <path d="M143 55 V35" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+                <circle class="hero-robot-led" cx="143" cy="26" r="10" fill="#22d3ee" stroke="#a5f3fc" stroke-width="3"/>
+                <rect x="78" y="55" width="130" height="106" rx="34" fill="url(#robot-shell)" stroke="#64748b" stroke-width="4"/>
+                <rect x="91" y="72" width="104" height="67" rx="23" fill="#0b1220" stroke="#334155" stroke-width="3"/>
+                <path d="M67 93 Q54 92 56 108 Q58 122 73 125" fill="#334155" stroke="#64748b" stroke-width="4"/>
+                <path d="M219 93 Q232 92 230 108 Q228 122 213 125" fill="#334155" stroke="#64748b" stroke-width="4"/>
+                <g class="hero-robot-eye">
+                  <ellipse cx="120" cy="104" rx="11" ry="13" fill="#67e8f9"/>
+                  <circle cx="123" cy="104" r="4" fill="#f8fafc"/>
+                </g>
+                <g class="hero-robot-eye">
+                  <ellipse cx="166" cy="104" rx="11" ry="13" fill="#67e8f9"/>
+                  <circle cx="169" cy="104" r="4" fill="#f8fafc"/>
+                </g>
+                <path d="M126 124 Q143 135 160 124" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+                <path d="M112 149h62" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+              </g>
             </svg>
           </div>
         </div>
